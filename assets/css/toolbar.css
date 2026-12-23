@@ -1,0 +1,164 @@
+/* Essentials UI+ toolbar, command palette and customise sheet. Desktop only: phones keep WordPress's bar. */
+@media (min-width:783px){
+  body{--tb-bg:var(--sb-bg,#1d2327);--tb-ink:rgba(240,246,252,.82);--tb-dim:rgba(240,246,252,.64);--tb-hover:rgba(255,255,255,.1);--tb-menu:var(--sb-bg2,#2c3338)}
+  #wpadminbar{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+  body.admin-color-light{--tb-ink:#333;--tb-dim:#5c5c5c;--tb-hi:#1e1e1e;--tb-hover:rgba(0,0,0,.08);--tb-field:rgba(0,0,0,.05);--tb-field-h:rgba(0,0,0,.08);--tb-ring:rgba(0,0,0,.1);--tb-menu:#fff}
+  #wpadminbar .quicklinks{display:flex;align-items:center;height:32px;padding:0 8px 0 6px}
+  #wpadminbar .quicklinks>ul{display:contents}
+  #wpadminbar .quicklinks>ul>li{order:500;float:none;padding:4px 1px;height:24px;flex:none;box-sizing:content-box}
+  #wpadminbar .quicklinks>ul>li>.ab-item{box-sizing:border-box}
+  #wpadminbar .quicklinks>ul>li,#wpadminbar .quicklinks>ul>li:hover,#wpadminbar .quicklinks>ul>li.hover{background:transparent!important} /* color schemes paint a square behind the rounded hover */
+  #wpadminbar .quicklinks>ul>li#wp-admin-bar-menu-toggle{display:none}
+  #wpadminbar .quicklinks>ul>li>.ab-item{display:flex!important;align-items:center;gap:6px;height:24px!important;line-height:24px!important;padding:0 8px!important;border-radius:6px;color:var(--tb-ink)!important;background:transparent!important;font-size:13px;transition:none}
+  #wpadminbar .quicklinks>ul>li:hover>.ab-item,#wpadminbar .quicklinks>ul>li.hover>.ab-item,#wpadminbar .quicklinks>ul>li>.ab-item:focus{background:var(--tb-hover)!important;color:var(--tb-hi,#fff)!important}
+  #wpadminbar .quicklinks>ul>li>.ab-item .ab-label{color:inherit!important}
+
+  /* icons: Lucide everywhere, WordPress's dashicons swapped out */
+  #wpadminbar .ce-tb-i{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  #wpadminbar #wp-admin-bar-site-name>.ab-item:before,#wpadminbar #wp-admin-bar-new-content .ab-icon:before,#wpadminbar #wp-admin-bar-updates .ab-icon:before,#wpadminbar #wp-admin-bar-comments .ab-icon:before,#wpadminbar #wp-admin-bar-customize>.ab-item:before,#wpadminbar #wp-admin-bar-edit>.ab-item:before,#wpadminbar #wp-admin-bar-view>.ab-item:before,#wpadminbar #wp-admin-bar-command-palette>.ab-item:before{content:""!important;display:block;float:none;width:16px;height:16px;padding:0!important;margin:0!important;top:0!important;background-color:currentColor;-webkit-mask:var(--tbi) center/16px no-repeat;mask:var(--tbi) center/16px no-repeat;color:inherit!important}
+  #wpadminbar #wp-admin-bar-site-name>.ab-item:before{--tbi:var(--tbi-house)}
+  #wpadminbar #wp-admin-bar-new-content .ab-icon:before{--tbi:var(--tbi-plus)}
+  #wpadminbar #wp-admin-bar-updates .ab-icon:before{--tbi:var(--tbi-refresh-cw)}
+  #wpadminbar #wp-admin-bar-comments .ab-icon:before{--tbi:var(--tbi-message-square)}
+  #wpadminbar #wp-admin-bar-customize>.ab-item:before{--tbi:var(--tbi-palette)}
+  #wpadminbar #wp-admin-bar-edit>.ab-item:before{--tbi:var(--tbi-pencil)}
+  #wpadminbar #wp-admin-bar-view>.ab-item:before{--tbi:var(--tbi-eye)}
+  #wpadminbar #wp-admin-bar-command-palette>.ab-item:before{--tbi:var(--tbi-command)}
+  #wpadminbar #wp-admin-bar-site-name>.ab-item .ab-icon{display:none}
+  /* WordPress 7 draws some of these icons as inline SVG; one icon per item, ours. */
+  #wpadminbar #wp-admin-bar-new-content .ab-icon>svg,#wpadminbar #wp-admin-bar-updates .ab-icon>svg,#wpadminbar #wp-admin-bar-comments .ab-icon>svg,#wpadminbar #wp-admin-bar-customize>.ab-item>.ab-icon,#wpadminbar #wp-admin-bar-edit>.ab-item>.ab-icon{display:none}
+  #wpadminbar .quicklinks>ul>li>.ab-item .ab-icon{float:none;margin:0!important;padding:0!important;width:16px;height:16px;top:0}
+  #wpadminbar #wp-admin-bar-site-name>.ab-item{font-weight:600;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  /* counts as small badges; zero counts disappear */
+  #wpadminbar #wp-admin-bar-updates .ab-label,#wpadminbar #wp-admin-bar-comments .ab-label,#wpadminbar .ce-tb-n{min-width:16px;height:16px;padding:0 5px;border-radius:8px;background:#d63638;color:#fff!important;font-size:10.5px;font-weight:600;line-height:16px!important;text-align:center;box-sizing:border-box}
+  #wpadminbar #wp-admin-bar-comments .ab-label.count-0,#wpadminbar #wp-admin-bar-comments .count-0{display:none}
+  #wpadminbar #wp-admin-bar-ce-entries .ab-label,#wpadminbar #wp-admin-bar-ce-purge .ab-label,#wpadminbar #wp-admin-bar-ce-dark .ab-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  /* appearance: one icon for the current choice */
+  #wpadminbar .ce-tb-dark .ce-tb-i{display:none}
+  #wpadminbar .ce-tb-dark.is-off .ce-tb-i:nth-child(1),#wpadminbar .ce-tb-dark.is-on .ce-tb-i:nth-child(2),#wpadminbar .ce-tb-dark.is-auto .ce-tb-i:nth-child(3){display:block}
+
+  /* search, like Spotlight in the middle of the bar */
+  #wpadminbar #wp-admin-bar-ce-search>.ab-item{width:300px;max-width:28vw;min-width:150px;padding:0 6px 0 9px!important;background:var(--tb-field,rgba(255,255,255,.08))!important;color:var(--tb-dim)!important;box-shadow:inset 0 0 0 1px var(--tb-ring,rgba(255,255,255,.06))}
+  #wpadminbar #wp-admin-bar-ce-search>.ab-item:hover{background:var(--tb-field-h,rgba(255,255,255,.12))!important;color:var(--tb-ink)!important}
+  #wpadminbar .ce-tb-q{display:flex;align-items:center;gap:8px;width:100%;min-width:0}
+  #wpadminbar .ce-tb-q__t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #wpadminbar .ce-tb-q kbd{flex:none;padding:0 5px;border-radius:4px;background:var(--tb-hover);color:var(--tb-ink);font:11px/16px -apple-system,BlinkMacSystemFont,sans-serif}
+  #wpadminbar .quicklinks>ul>li.ce-tb-flex{flex:1 1 0;min-width:8px}
+  #wpadminbar .quicklinks>ul>li.ce-tb-flex>.ab-item{display:none!important}
+
+  /* dropdowns: one tidy menu style */
+  #wpadminbar .menupop .ab-sub-wrapper{margin-top:4px;padding:5px;border-radius:10px;background:var(--tb-menu)!important;box-shadow:0 0 0 1px rgba(255,255,255,.06),0 12px 32px rgba(0,0,0,.3)}
+  #wpadminbar .menupop .ab-sub-wrapper .ab-submenu{padding:0!important;background:transparent!important}
+  #wpadminbar .menupop .ab-sub-wrapper .ab-item{border-radius:6px;padding:0 10px!important;color:var(--tb-ink)!important;min-width:140px}
+  #wpadminbar .menupop .ab-sub-wrapper li:hover>.ab-item,#wpadminbar .menupop .ab-sub-wrapper .ab-item:focus{background:var(--ce-accent,#3858e9)!important;color:#fff!important}
+  #wpadminbar .menupop .ab-sub-wrapper.ce-tb-flip{left:auto!important;right:0}
+
+  /* Plugin icons stay as supplied: images keep their proportions, Dashicons keep their glyph, all at one size. */
+  #wpadminbar .quicklinks>ul>li:not(#wp-admin-bar-ce-me)>.ab-item img:not(.avatar){width:auto!important;max-width:44px;height:18px!important;max-height:18px;margin:0!important;padding:0!important;object-fit:contain;vertical-align:middle;float:none!important}
+  #wpadminbar .quicklinks>ul>li>.ab-item svg:not(.ce-tb-i){max-width:20px;max-height:18px}
+  #wpadminbar .quicklinks>ul>li>.ab-item .ab-icon:not(:empty):not(.ce-tb-fb){display:flex;align-items:center;justify-content:center;width:auto;min-width:16px;height:18px}
+  #wpadminbar .quicklinks>ul>li>.ab-item .ab-icon:before{font-size:18px;line-height:18px;top:0;padding:0}
+  #wpadminbar .ce-tb-fb{display:flex!important;align-items:center;width:16px!important;height:16px!important}
+  #wpadminbar .ce-tb-fb:before{content:none!important}
+  #wpadminbar .ce-tb-sr,#wpadminbar .ce-tb-more .ce-tb-sr{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important}
+  /* Dropdowns also open from the keyboard and by tap */
+  #wpadminbar .quicklinks>ul>li.menupop:focus-within>.ab-sub-wrapper{display:block}
+  #wpadminbar .quicklinks>ul>li>.ab-item:focus-visible{outline:2px solid var(--ce-accent,#3858e9)!important;outline-offset:-2px}
+
+  /* Avatar, far right, opens the account popup */
+  #wpadminbar #wp-admin-bar-ce-me{order:10000!important;margin-left:4px}
+  #wpadminbar #wp-admin-bar-ce-me>.ab-item{padding:0 4px!important;cursor:pointer}
+  #wpadminbar #wp-admin-bar-ce-me>.ab-item img{width:22px!important;height:22px!important;margin:0!important;border-radius:50%;box-shadow:0 0 0 1.5px rgba(255,255,255,.25)}
+  #wpadminbar #wp-admin-bar-ce-me>.ab-item .ab-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  #wpadminbar #wp-admin-bar-ce-me>.ab-item[aria-expanded=true]{background:var(--tb-hover)!important}
+  #wpadminbar:has(#wp-admin-bar-ce-me) #wp-admin-bar-my-account,#wpadminbar #wp-admin-bar-search{display:none!important}
+
+  /* More: whatever does not fit */
+  #wpadminbar #wp-admin-bar-ce-more{order:9999!important}
+  #wpadminbar #wp-admin-bar-ce-more[hidden],#wpadminbar .quicklinks>ul>li.ce-tb-over{display:none!important}
+  #wpadminbar #wp-admin-bar-ce-more>.ab-item{border:0;font:inherit;cursor:pointer}
+  #wpadminbar #wp-admin-bar-ce-more>.ab-sub-wrapper{left:auto;right:0}
+  #wpadminbar #wp-admin-bar-ce-more.is-open>.ab-sub-wrapper{display:block}
+  #wpadminbar #wp-admin-bar-ce-more .ce-tb-mi{display:flex!important;align-items:center;gap:9px;min-width:200px}
+  #wpadminbar #wp-admin-bar-ce-more .ce-tb-mi svg,#wpadminbar #wp-admin-bar-ce-more .ce-tb-mi img{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  #wpadminbar #wp-admin-bar-ce-more .ce-tb-mi img{object-fit:contain}
+  #wpadminbar #wp-admin-bar-ce-more .ce-tb-mi .ab-icon{margin:0!important;padding:0!important}
+  #wpadminbar #wp-admin-bar-ce-more .ce-tb-mi .ab-icon,#wpadminbar #wp-admin-bar-ce-more .ce-tb-mi svg,#wpadminbar #wp-admin-bar-ce-more>.ab-item svg{color:inherit!important}
+  #wpadminbar #wp-admin-bar-ce-more>.ab-item{background:transparent}
+  #wpadminbar #wp-admin-bar-ce-more .ce-tb-sub .ab-item{padding-left:35px!important;color:var(--tb-dim)!important}
+
+  /* The live site: compact and icon-led. Labels stay available as tooltips and accessible names. */
+  body:not(.wp-admin) #wpadminbar .quicklinks>ul>li:not(#wp-admin-bar-updates):not(#wp-admin-bar-comments)>.ab-item .ab-label{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important}
+  /* The search keeps its full size on the live site too, so it doesn't change shape between the site and the admin */
+  body:not(.wp-admin) #wpadminbar #wp-admin-bar-site-name>.ab-item{max-width:none}
+
+  /* customising: grab, drag, drop */
+  body.ce-tb-edit #wpadminbar .quicklinks>ul>li{cursor:grab}
+  body.ce-tb-edit #wpadminbar .quicklinks>ul>li>.ab-item{pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)!important;animation:ce-wig .3s ease-in-out infinite alternate}
+  body.ce-tb-edit #wpadminbar .quicklinks>ul>li:nth-child(2n)>.ab-item{animation-delay:-.15s}
+  body.ce-tb-edit #wpadminbar .quicklinks>ul>li.ce-tb-flex{min-width:56px}
+  body.ce-tb-edit #wpadminbar .quicklinks>ul>li.ce-tb-flex>.ab-item{display:flex!important;justify-content:center;border:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)!important;background:repeating-linear-gradient(90deg,transparent 0 6px,rgba(255,255,255,.06) 6px 12px)!important}
+  body.ce-tb-edit #wpadminbar .quicklinks>ul>li.ce-tb-flex>.ab-item:after{content:"Space";color:var(--tb-dim);font-size:11px}
+  body.ce-tb-edit #wpadminbar .ab-sub-wrapper{display:none!important}
+  body.ce-tb-edit #wpadminbar li.is-drag{position:relative;z-index:2;cursor:grabbing}
+  body.ce-tb-edit #wpadminbar li.is-drag>.ab-item{animation:none;background:var(--ce-accent,#3858e9)!important;color:#fff!important;box-shadow:0 6px 18px rgba(0,0,0,.35)!important}
+  @keyframes ce-wig{from{transform:rotate(-.6deg)}to{transform:rotate(.6deg)}}
+}
+
+/* ------------------------------------------------------------ customise sheet */
+.ce-tbs{position:fixed;z-index:100000;top:40px;left:50%;width:min(680px,calc(100vw - 32px));transform:translateX(-50%);padding:18px 18px 14px;border-radius:14px;background:#fff;color:#1e1e1e;box-shadow:0 0 0 1px rgba(0,0,0,.08),0 18px 50px rgba(0,0,0,.22);font:13px/1.45 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;animation:ce-sheet .18s cubic-bezier(.2,.8,.2,1)}
+@keyframes ce-sheet{from{opacity:0;transform:translate(-50%,-8px)}}
+.ce-tbs h2{margin:0 0 2px;font-size:15px;font-weight:600;color:inherit}
+.ce-tbs p{margin:0 0 14px;color:#646970}
+.ce-tbs__grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.ce-tbs__chip{display:flex;align-items:center;gap:9px;padding:9px 10px;border:1px solid #e2e4e7;border-radius:9px;background:#fff;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.ce-tbs__chip:hover{border-color:#c3c4c7}
+.ce-tbs__chip svg{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ce-tbs__chip span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ce-tbs__chip i{flex:none;width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #c3c4c7}
+.ce-tbs__chip[aria-pressed=true]{border-color:var(--ce-accent,#3858e9);background:color-mix(in srgb,var(--ce-accent,#3858e9) 6%,#fff)}
+.ce-tbs__chip[aria-pressed=true] i{background:var(--ce-accent,#3858e9) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/10px no-repeat;box-shadow:none}
+.ce-tbs__chip:focus-visible,.ce-tbs__foot button:focus-visible{outline:2px solid var(--ce-accent,#3858e9);outline-offset:2px}
+.ce-tbs__foot{display:flex;align-items:center;gap:8px;margin-top:14px}
+.ce-tbs__foot button{padding:6px 14px;border:1px solid #c3c4c7;border-radius:8px;background:#fff;color:inherit;font:inherit;font-weight:500;cursor:pointer}
+.ce-tbs__foot .is-primary{margin-left:auto;border-color:var(--ce-accent,#3858e9);background:var(--ce-accent,#3858e9);color:#fff}
+html.ce-dark .ce-tbs{background:#2c2d32;color:#f0f0f1;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 18px 50px rgba(0,0,0,.5)}
+html.ce-dark .ce-tbs p{color:#a7aaad}
+html.ce-dark .ce-tbs__chip,html.ce-dark .ce-tbs__foot button:not(.is-primary){background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.12)}
+html.ce-dark .ce-tbs__chip[aria-pressed=true]{background:color-mix(in srgb,var(--ce-accent,#3858e9) 20%,transparent)}
+
+/* ------------------------------------------------------------ right-click menu */
+.ce-ctx{position:fixed;z-index:100002;min-width:200px;padding:5px;border-radius:9px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.08),0 10px 30px rgba(0,0,0,.2);font:13px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+.ce-ctx button{display:block;width:100%;padding:6px 10px;border:0;border-radius:6px;background:none;color:#1e1e1e;font:inherit;text-align:left;cursor:pointer}
+.ce-ctx button:hover,.ce-ctx button:focus-visible{background:var(--ce-accent,#3858e9);color:#fff;outline:0}
+html.ce-dark .ce-ctx{background:#2c2d32}html.ce-dark .ce-ctx button{color:#f0f0f1}
+
+/* ------------------------------------------------------------ command palette */
+.ce-pal{position:fixed;inset:0;z-index:100003;display:flex;justify-content:center;align-items:flex-start;padding:12vh 16px 16px;background:rgba(0,0,0,.28);animation:ce-fade .12s ease-out;font:14px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+@keyframes ce-fade{from{opacity:0}}
+.ce-pal__box{display:flex;flex-direction:column;width:min(620px,100%);max-height:min(560px,76vh);overflow:hidden;border-radius:14px;background:#fff;color:#1e1e1e;box-shadow:0 0 0 1px rgba(0,0,0,.08),0 24px 70px rgba(0,0,0,.3);animation:ce-rise .16s cubic-bezier(.2,.8,.2,1)}
+@keyframes ce-rise{from{opacity:0;transform:translateY(-6px) scale(.99)}}
+.ce-pal__in{display:flex;align-items:center;gap:10px;padding:0 16px;border-bottom:1px solid #f0f0f1}
+.ce-pal__in svg{flex:none;width:18px;height:18px;color:#8c8f94;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ce-pal__in input{flex:1;min-width:0;height:52px;margin:0;padding:0;border:0!important;background:transparent!important;box-shadow:none!important;color:inherit!important;font:inherit;font-size:16px;outline:0}
+.ce-pal__list{flex:1;overflow:auto;padding:6px;overscroll-behavior:contain}
+.ce-pal__h{padding:10px 10px 4px;color:#646970;font-size:11.5px;font-weight:600;letter-spacing:.02em}
+.ce-pal__o{display:flex;align-items:center;gap:11px;width:100%;padding:8px 10px;border:0;border-radius:8px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.ce-pal__o svg{flex:none;width:17px;height:17px;color:#646970;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ce-pal__o span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ce-pal__o small{flex:none;color:#646970;font-size:12px}
+.ce-pal__o mark{background:none;color:inherit;font-weight:600}
+.ce-pal__o.is-on{background:var(--ce-accent,#3858e9);color:#fff}
+.ce-pal__o.is-on svg,.ce-pal__o.is-on small{color:rgba(255,255,255,.85)}
+.ce-pal__empty{padding:22px 12px;color:#646970;text-align:center}
+.ce-pal__foot{display:flex;gap:16px;padding:8px 16px;border-top:1px solid #f0f0f1;color:#646970;font-size:12px}
+.ce-pal__foot kbd{padding:0 5px;border-radius:4px;background:#f0f0f1;color:#50575e;font-size:11px;line-height:18px}
+html.ce-dark .ce-pal{background:rgba(0,0,0,.5)}
+html.ce-dark .ce-pal__box{background:#26272b;color:#f0f0f1;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 24px 70px rgba(0,0,0,.6)}
+html.ce-dark .ce-pal__in,html.ce-dark .ce-pal__foot{border-color:rgba(255,255,255,.08)}
+html.ce-dark :is(.ce-pal__h,.ce-pal__empty,.ce-pal__foot),html.ce-dark .ce-pal__o:not(.is-on) :is(svg,small){color:#a7aaad}
+html.ce-dark .ce-pal__foot kbd{background:rgba(255,255,255,.1);color:#c3c4c7}
+@media (prefers-reduced-motion:reduce){.ce-tbs,.ce-pal,.ce-pal__box,body.ce-tb-edit #wpadminbar .quicklinks>ul>li>.ab-item{animation:none!important}}
+.ce-toast{position:fixed;right:24px;bottom:28px;z-index:100004;padding:10px 16px;border-radius:10px;background:#1e1e1e;color:#fff;font:500 13px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.25);animation:cetoast .2s ease-out}
+@keyframes cetoast{from{opacity:0;transform:translateY(8px)}}
+@media (max-width:782px){#wpadminbar #wp-admin-bar-ce-search,#wpadminbar #wp-admin-bar-ce-flex-1,#wpadminbar #wp-admin-bar-ce-flex-2,#wpadminbar #wp-admin-bar-ce-dark,#wpadminbar #wp-admin-bar-ce-entries,#wpadminbar #wp-admin-bar-ce-purge{display:none!important}}

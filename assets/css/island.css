@@ -1,0 +1,147 @@
+/* Essentials UI+ sidebar.
+   - Colors come from the admin color scheme each person picks: WordPress's own, or ours (schemes.css).
+   - Island alone has rounded corners; Attached and Classic are square.
+   - Dynamic sidebars (Island, Attached) are a fixed icon rail: rows are exactly as wide as the sidebar is at that
+     moment, and submenus never open inside the rail. They appear as flyouts beside it, so no icon ever moves.
+   The rail's geometry is also printed inline in <head> (CE_CoreUI::critical_css) so it is right on the first frame. */
+body{--sb-ink:rgba(240,246,252,.8);--sb-hi:#fff;--sb-ico:rgba(240,246,252,.6);--sb-hover:rgba(255,255,255,.09);--sb-sub:rgba(240,246,252,.66);--sb-acc:color-mix(in srgb,var(--ce-accent,#3858e9) 55%,#fff);--sb-line:rgba(255,255,255,.08)}
+/* WordPress's "Light" scheme has a pale sidebar: dark text on it, in light mode. */
+body.admin-color-light{--fly-hi:#1e1e1e;--fly-hover:rgba(0,0,0,.06);--sb-ink:#333;--sb-hi:#1e1e1e;--sb-ico:#5c5c5c;--sb-line:rgba(0,0,0,.12);--sb-hover:rgba(0,0,0,.07);--sb-lab:#646464;--sb-rule:rgba(0,0,0,.2)}
+html:not(.ce-dark) body.admin-color-light .ce-fly{--fly-ink:#3c434a!important}
+
+@media (min-width:783px){
+  /* The sidebar is a fixed column: the menu list scrolls inside it and the account sits below it. Nothing in the
+     sidebar is position: sticky. Safari doesn't re-lay out a sticky footer while the rail widens, and lets it poke out
+     of the rounded corners of a scrolling box. */
+  body.ce-menuscroll #adminmenuwrap{position:fixed!important;top:32px!important;bottom:0!important;left:0;display:flex;flex-direction:column;overflow:hidden;margin:0!important}
+  body.ce-menuscroll #adminmenu{flex:1 1 auto;min-height:0;margin:0!important;padding:12px 0 16px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.18) transparent}
+  body.ce-menuscroll #adminmenu::-webkit-scrollbar{width:6px}
+  body.ce-menuscroll #adminmenu::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:4px}
+  body.ce-menuscroll #collapse-menu{flex:none}
+
+  /* Flyouts are pinned beside the sidebar (position set by island.js), so a scrolling sidebar never cuts them off.
+     Classic expanded: other sections only. Classic folded and dynamic sidebars: every section, the current one included. */
+  body.ce-menuscroll #adminmenu li.menu-top:not(.wp-has-current-submenu):not(.wp-menu-open):hover>.wp-submenu,
+  body.ce-menuscroll #adminmenu li.menu-top.opensub:not(.wp-has-current-submenu):not(.wp-menu-open)>.wp-submenu,
+  body.ce-menuscroll #adminmenu li.menu-top:not(.wp-has-current-submenu):not(.wp-menu-open):focus-within>.wp-submenu,
+  body.ce-menuscroll.folded #adminmenu li.menu-top:hover>.wp-submenu,
+  body.ce-menuscroll.folded #adminmenu li.menu-top.opensub>.wp-submenu,
+  body.ce-menuscroll.folded #adminmenu li.menu-top:focus-within>.wp-submenu{position:fixed!important;top:var(--fly-top,40px)!important;left:var(--fly-left,160px)!important;margin:0!important;z-index:10000;max-height:calc(100vh - 48px);overflow-y:auto}
+
+  /* ------------------------------------------------------ dynamic rail */
+  body.ce-dyn #adminmenuback,body.ce-dyn #collapse-menu{display:none}
+  body.ce-island #wpcontent,body.ce-island #wpfooter{margin-left:76px}
+  body.ce-attached #wpcontent,body.ce-attached #wpfooter{margin-left:56px}
+  body.ce-dyn #adminmenuwrap{width:56px;z-index:9990;scrollbar-width:none;transition:width .2s cubic-bezier(.2,.8,.2,1)}
+  body.ce-dyn.ce-dyn-open #adminmenuwrap{width:232px}
+  body.ce-island #adminmenuwrap{top:40px!important;bottom:8px!important;left:8px!important;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+  body.ce-island.ce-dyn-open #adminmenuwrap{box-shadow:0 12px 32px rgba(0,0,0,.26)}
+  body.ce-attached #adminmenuwrap{top:32px!important;bottom:0!important;left:0!important;border-radius:0;box-shadow:none}
+  body.ce-attached.ce-dyn-open #adminmenuwrap{box-shadow:4px 0 18px rgba(0,0,0,.16)}
+  body.ce-dyn #adminmenu{scrollbar-width:none}
+  body.ce-dyn #adminmenu::-webkit-scrollbar{display:none}
+  /* Rows are as wide as the rail is right now (56px collapsed, 232px open), never a fixed expanded width
+     waiting to be clipped. Overrides WordPress's folded and auto-fold widths too, so its saved preference is untouched. */
+  body.ce-dyn #adminmenu,body.ce-dyn #adminmenu li.menu-top{width:auto;min-width:0;float:none}
+  body.ce-dyn #adminmenu{padding:8px 0 16px;background:transparent}
+  body.ce-dyn #adminmenu>li.menu-top>a{position:relative;display:block;width:auto;height:auto;margin:0;border-radius:0;overflow:hidden;white-space:nowrap;transition:none}
+  /* The icon is placed, not floated: a float would push the label onto a second line in the narrow rail. */
+  body.ce-dyn #adminmenu .wp-menu-image{position:absolute;float:none;left:10px;top:0;width:36px;height:34px;margin:0}
+  body.ce-dyn #adminmenu .wp-menu-name{position:static;left:auto;display:block;padding:8px 8px 8px 46px;white-space:nowrap;overflow:hidden;opacity:0;transition:opacity .12s} /* opacity only: the name stays readable to screen readers in the collapsed rail */
+  body.ce-dyn.ce-dyn-open #adminmenu .wp-menu-name{opacity:1;transition:opacity .12s .04s}
+  body.ce-dyn #adminmenu .wp-menu-arrow{display:none}
+  body.ce-dyn #adminmenu li.current a.menu-top:after,
+  body.ce-dyn #adminmenu li.wp-has-current-submenu a.wp-has-current-submenu:after,
+  body.ce-dyn #adminmenu li.wp-has-submenu:after{display:none!important}
+
+  /* Submenus never expand inside the rail. Every section, including the current one, opens as a flyout. */
+  body.ce-dyn #adminmenu li.menu-top>.wp-submenu{position:fixed!important;top:var(--fly-top,40px)!important;left:var(--fly-left,240px)!important;right:auto!important;width:auto!important;min-width:180px;max-width:280px;max-height:calc(100vh - 48px);overflow-y:auto;margin:0!important;padding:6px 0;border:0;border-radius:0;z-index:10000;visibility:hidden;opacity:0;pointer-events:none;background-color:var(--sb-bg2,var(--ce-menu-bg,#2c3338));box-shadow:0 8px 24px rgba(0,0,0,.24)}
+  body.ce-dyn.ce-dyn-open #adminmenu li.menu-top:hover>.wp-submenu,
+  body.ce-dyn.ce-dyn-open #adminmenu li.menu-top.opensub>.wp-submenu,
+  body.ce-dyn.ce-dyn-open #adminmenu li.menu-top:focus-within>.wp-submenu{visibility:visible;opacity:1;pointer-events:auto}
+  body.ce-island #adminmenu li.menu-top>.wp-submenu{border-radius:10px}
+  body.ce-dyn #adminmenu li.menu-top>.wp-submenu a{padding:7px 16px;white-space:nowrap}
+  /* The flyout lists every destination, the first one included (All Plugins, Add New; General Settings, Core
+     Essentials). A flyout whose only item would repeat the row it belongs to does not open. */
+  body.ce-dyn #adminmenu li.menu-top>.wp-submenu>.wp-submenu-head,
+  body.ce-dyn #adminmenu li.menu-top>.wp-submenu:not(:has(>li:not(.wp-submenu-head):not(.wp-first-item):not(.ce-hide))){display:none!important}
+
+  
+  body.ce-dyn:not(.ce-dyn-open) #adminmenu li.menu-top:has(.awaiting-mod:not(.count-0),.update-plugins:not(.count-0),.menu-counter:not(:has(.count-0)))>a .wp-menu-image:after{content:"";position:absolute;top:6px;right:5px;width:7px;height:7px;border-radius:50%;background:#d63638;box-shadow:0 0 0 2px var(--sb-bg,var(--ce-menu-bg,#1d2327))}
+  body.ce-dyn #adminmenu li.ce-sep{position:relative;height:auto;margin:16px 0 4px;padding:0 12px 0 16px;background:none;overflow:hidden;white-space:nowrap}
+  body.ce-dyn #adminmenu li.ce-sep:before{display:block;transition:opacity .12s}
+  body.ce-dyn:not(.ce-dyn-open) #adminmenu li.ce-sep:before{opacity:0}
+  body.ce-dyn #adminmenu li.ce-sep:after{content:"";position:absolute;left:16px;width:24px;top:50%;height:1px;background:var(--sb-rule,rgba(240,246,252,.18));opacity:1;transition:opacity .12s}
+  body.ce-dyn.ce-dyn-open #adminmenu li.ce-sep:after{opacity:0}
+
+  /* Nothing animates until the page has painted once (html.ce-sb-boot is removed after the first frames). */
+  html.ce-sb-boot body.ce-dyn #adminmenuwrap,html.ce-sb-boot body.ce-dyn #adminmenu *{transition:none!important}
+}
+
+/* ----------------------------------------------------------- your account */
+.ce-me{position:relative;z-index:3;flex:none;margin-top:auto;padding:6px 0;background:var(--sb-bg,inherit);border-top:1px solid var(--sb-line)}
+body.ce-island .ce-me{border-radius:0 0 12px 12px}
+.ce-me__btn{-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent;border-radius:0;display:flex;align-items:center;gap:10px;box-sizing:border-box;width:100%;min-height:44px;margin:0;padding:6px 14px;border:0;background:none;color:var(--sb-ink);font:inherit;font-size:13px;text-align:left;cursor:pointer;white-space:nowrap;overflow:hidden}
+.ce-me__btn:hover,.ce-me.is-open .ce-me__btn,.ce-me__btn:focus-visible{background:var(--sb-hover);color:var(--sb-hi);outline:0}
+.ce-me__btn:focus-visible{box-shadow:inset 0 0 0 2px var(--sb-acc,#7b90ff)}
+.ce-me__btn img{display:block;flex:none;width:28px;height:28px;min-width:28px;max-width:none;margin:0;border-radius:50%;object-fit:cover;background:rgba(255,255,255,.1)}
+.ce-me__txt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.ce-me__txt b{overflow:hidden;text-overflow:ellipsis;color:var(--sb-hi);font-weight:600}
+.ce-me__txt small{overflow:hidden;text-overflow:ellipsis;color:var(--sb-ico);font-size:11.5px}
+.ce-me__chev{flex:none;width:16px;height:16px;color:var(--sb-ico);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+body.ce-dyn .ce-me__txt,body.ce-dyn .ce-me__chev{opacity:0;transition:opacity .12s}
+body.ce-dyn.ce-dyn-open .ce-me__txt,body.ce-dyn.ce-dyn-open .ce-me__chev{opacity:1;transition-delay:.04s}
+@media (min-width:783px){
+  body.folded:not(.ce-dyn) .ce-me__txt,body.folded:not(.ce-dyn) .ce-me__chev{display:none}
+  body.folded:not(.ce-dyn) .ce-me__btn{padding:6px 4px;justify-content:center}
+  /* The toolbar's account menu moves to the sidebar on desktop; phones keep WordPress's. */
+  body.ce-me-on #wpadminbar #wp-admin-bar-my-account{display:none}
+}
+@media (max-width:960px) and (min-width:783px){
+  body.auto-fold:not(.ce-dyn) .ce-me__txt,body.auto-fold:not(.ce-dyn) .ce-me__chev{display:none}
+  body.auto-fold:not(.ce-dyn) .ce-me__btn{padding:6px 4px;justify-content:center}
+}
+
+@media (prefers-reduced-motion:reduce){
+  body.ce-dyn #adminmenuwrap,body.ce-dyn #adminmenu .wp-menu-name,body.ce-dyn #adminmenu li.ce-sep:before,body.ce-dyn #adminmenu li.ce-sep:after,.ce-me__txt,.ce-me__chev{transition:none!important}
+}
+
+/* ------------------------------------------------- flyout layer (island.js)
+   Submenus open in one layer outside the sidebar, so a scrolling, rounded sidebar can never clip them (Safari did). */
+@media (min-width:783px){
+  body.ce-portal #adminmenu li.ce-flies>.wp-submenu{display:none!important}
+}
+.ce-fly{position:fixed;z-index:100001;display:none;min-width:180px;max-width:280px;max-height:calc(100vh - 48px);overflow-y:auto;padding:6px 0;background:var(--fly-bg,#2c3338);box-shadow:0 10px 30px rgba(0,0,0,.28);font:13px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen-Sans,Ubuntu,Cantarell,"Helvetica Neue",sans-serif}
+.ce-fly.is-on{display:block;animation:ce-fly-in .12s ease-out}
+.ce-fly.is-island{border-radius:10px}
+.ce-fly ul{margin:0;padding:0;list-style:none}
+.ce-fly li{margin:0}
+.ce-fly a{display:block;padding:7px 16px;color:var(--fly-ink,rgba(240,246,252,.7));text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;outline:0}
+.ce-fly a:hover,.ce-fly a:focus{color:var(--fly-hi,#fff);background:var(--fly-hover,rgba(255,255,255,.09))}
+.ce-fly a:focus-visible{box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)}
+.ce-fly li.current a{color:var(--fly-hi,#fff);font-weight:600}
+.ce-fly .awaiting-mod,.ce-fly .update-plugins{display:inline-block;margin-left:4px;padding:0 5px;min-width:18px;height:18px;border-radius:9px;background:#d63638;color:#fff;font-size:9px;line-height:1.9;text-align:center;vertical-align:top}
+.ce-fly .count-0{display:none}
+@keyframes ce-fly-in{from{opacity:0;transform:translateX(-4px)}}
+@media (prefers-reduced-motion:reduce){.ce-fly.is-on{animation:none}}
+.ce-fly .ce-fly__h{display:block;padding:11px 16px 4px;color:var(--fly-ink,rgba(240,246,252,.7));font-size:12px;font-weight:600;opacity:.6;white-space:nowrap;cursor:default}
+.ce-fly li.ce-fly__hli:first-child .ce-fly__h{padding-top:6px}
+
+/* Phones: WordPress positions the menu itself, so a footer in the sidebar would sit under the toolbar. The toolbar's
+   own account button (top right) is the way in there. */
+@media (max-width:782px){.ce-me{display:none!important}}
+
+/* Icons from other plugins (Elementor, page builders, backups…) at the same size and place as Core's own, so every
+   row lines up with its label. Icons never change size on hover. */
+body.ce-dyn #adminmenu li.menu-top:not(.ce-lu)>a .wp-menu-image{display:flex;align-items:center;justify-content:center}
+body.ce-dyn #adminmenu li.menu-top:not(.ce-lu)>a .wp-menu-image.svg{background-size:20px 20px!important;background-position:center!important;background-repeat:no-repeat!important}
+body.ce-dyn #adminmenu li.menu-top:not(.ce-lu)>a .wp-menu-image img{width:20px;height:20px;padding:0!important;object-fit:contain}
+body.ce-dyn #adminmenu li.menu-top:not(.ce-lu)>a .wp-menu-image:before{width:20px;height:20px;padding:0!important;font-size:20px!important;line-height:20px!important;text-align:center}
+body.ce-dyn #adminmenu li.menu-top>a .wp-menu-image,body.ce-dyn #adminmenu li.menu-top>a .wp-menu-image:before,body.ce-dyn #adminmenu li.menu-top>a .wp-menu-image img{transform:none!important}
+
+/* WooCommerce's Home count (unfinished setup tasks) and other plugins' .menu-counter bubbles: the same red circle
+   as WordPress's own counts, in the sidebar and in its flyouts. */
+.ce-fly .menu-counter{display:inline-block;vertical-align:top;box-sizing:border-box;margin:1px 0 -1px 4px;padding:0 5px;min-width:18px;height:18px;border-radius:9px;background-color:#d63638;color:#fff;font-size:11px;font-weight:600;line-height:18px;text-align:center;position:static;top:auto;right:auto}
+.ce-fly .menu-counter{font-size:9px;line-height:18px;margin:0 0 0 4px}
+.ce-fly .menu-counter span{display:inline;padding:0;margin:0;background:none;color:inherit;font:inherit;line-height:inherit}
+.ce-fly .menu-counter:has(.count-0){display:none}

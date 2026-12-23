@@ -1,0 +1,129 @@
+/* Core Essentials sign-in page: the setup assistant's frosted window over its artwork, on WordPress's own markup,
+   so captchas, social sign-in buttons and other plugins' fields sit inside it as they would on the plain page. */
+@font-face{font-family:'EB Garamond';font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/eb-garamond-latin-500-normal.woff2) format('woff2')}
+
+:root{
+  --glass:rgba(248,248,250,.86);--glass-edge:rgba(255,255,255,.7);--ink:#1d1d1f;--ink2:#3a3a3c;--mute:#48484c;--line:rgba(0,0,0,.1);
+  --field:rgba(255,255,255,.85);--field-line:rgba(0,0,0,.46);--acc:var(--ce-accent,#3858e9);--acc-ink:#fff;--bad:#c4271d;--good:#1f7a3b;
+  --shadow:0 30px 80px rgba(0,0,0,.28),0 0 0 .5px rgba(0,0,0,.08);--ease:cubic-bezier(.32,.72,.24,1);color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --glass:rgba(30,30,34,.82);--glass-edge:rgba(255,255,255,.1);--ink:#f5f5f7;--ink2:#d1d1d6;--mute:#c7c7cc;--line:rgba(255,255,255,.1);
+  --field:rgba(255,255,255,.07);--field-line:rgba(255,255,255,.42);--acc:color-mix(in srgb,var(--ce-accent,#3858e9) 70%,#fff);--acc-ink:#0b0b10;--bad:#ff8a80;--good:#7ddc9a;
+  --shadow:0 30px 90px rgba(0,0,0,.55),0 0 0 .5px rgba(255,255,255,.1);color-scheme:dark}}
+:root[data-theme=dark]{
+  --glass:rgba(30,30,34,.82);--glass-edge:rgba(255,255,255,.1);--ink:#f5f5f7;--ink2:#d1d1d6;--mute:#c7c7cc;--line:rgba(255,255,255,.1);
+  --field:rgba(255,255,255,.07);--field-line:rgba(255,255,255,.42);--acc:color-mix(in srgb,var(--ce-accent,#3858e9) 70%,#fff);--acc-ink:#0b0b10;--bad:#ff8a80;--good:#7ddc9a;
+  --shadow:0 30px 90px rgba(0,0,0,.55),0 0 0 .5px rgba(255,255,255,.1);color-scheme:dark}
+
+html{background:#20223a}
+body.login.ce-login{min-height:100vh;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:72px 16px 64px;box-sizing:border-box;background:transparent;color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-.006em}
+.ce-login svg.ce-i{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- background (as the setup assistant) ---------- */
+.ce-login .cs-bg{position:fixed;inset:0;overflow:hidden;background:#20223a;z-index:0}
+.ce-login .cs-mesh i{position:absolute;width:70vmax;height:70vmax;border-radius:50%;filter:blur(90px);opacity:.75;animation:cs-drift 26s ease-in-out infinite alternate}
+.ce-login .cs-mesh i:nth-child(1){background:#3b5bdb;left:-20vmax;top:-25vmax}
+.ce-login .cs-mesh i:nth-child(2){background:#c2255c;right:-25vmax;top:5vmax;animation-delay:-9s;animation-duration:31s}
+.ce-login .cs-mesh i:nth-child(3){background:#f08c00;left:10vmax;bottom:-40vmax;animation-delay:-17s;animation-duration:36s;opacity:.55}
+@keyframes cs-drift{50%{transform:translate(8vmax,6vmax) scale(1.12)}100%{transform:translate(-6vmax,10vmax) scale(.94)}}
+.ce-login .cs-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.12);filter:saturate(1.08);transition:opacity 1.4s ease,transform 24s cubic-bezier(.2,.6,.2,1)}
+.ce-login .cs-art.is-in{opacity:1;transform:scale(1.02)}
+.ce-login .cs-bg:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 30%,rgba(0,0,0,.4) 100%)}
+.ce-login .cs-credit{position:fixed;left:18px;bottom:16px;z-index:3;max-width:min(520px,60vw);font-size:12px;color:rgba(255,255,255,.88);text-decoration:none;text-shadow:0 1px 6px rgba(0,0,0,.55);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transition:opacity 1s .6s}
+.ce-login .cs-credit.is-in{opacity:1}
+.ce-login a.cs-credit:hover{color:#fff;text-decoration:underline}
+.ce-login .cs-credit a{color:inherit;text-decoration:none}.ce-login .cs-credit a:hover{color:#fff;text-decoration:underline}
+.ce-login .cs-corner{position:fixed;right:16px;top:14px;z-index:3;display:flex;gap:8px}
+.ce-login .cs-theme{position:relative;width:36px;height:36px;border:0;border-radius:9px;background:rgba(0,0,0,.3);color:#fff;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s}
+.ce-login .cs-theme:hover{background:rgba(0,0,0,.48)}
+.ce-login .cs-theme:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.ce-login .cs-theme svg{position:absolute;width:16px;height:16px;transition:transform .5s var(--ease),opacity .3s}
+.ce-login .cs-theme svg:last-child,:root[data-theme=dark] .ce-login .cs-theme svg:first-child{opacity:0;transform:rotate(-90deg) scale(.5)}
+:root[data-theme=dark] .ce-login .cs-theme svg:last-child{opacity:1;transform:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ce-login .cs-theme svg:first-child{opacity:0;transform:rotate(-90deg) scale(.5)}:root:not([data-theme=light]) .ce-login .cs-theme svg:last-child{opacity:1;transform:none}}
+
+/* ---------- the window ---------- */
+.ce-login #login{position:relative;z-index:2;width:min(420px,100%);margin:0;padding:40px 36px 26px;box-sizing:border-box;background:var(--glass);border-radius:18px;box-shadow:var(--shadow),inset 0 1px 0 var(--glass-edge);backdrop-filter:blur(42px) saturate(1.7);-webkit-backdrop-filter:blur(42px) saturate(1.7);
+  opacity:0;transform:translateY(10px);transition:opacity .28s var(--ease),transform .4s var(--ease)}
+.ce-login.is-ready #login{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.ce-login #login{transition:none;opacity:1;transform:none;filter:none}.ce-login .cs-mesh i{animation:none}.ce-login .cs-art{transition:opacity .4s}}
+.ce-login h1{margin:0 0 22px;text-align:center}
+.ce-login h1 a{display:flex;flex-direction:column;align-items:center;gap:14px;width:auto;height:auto;margin:0;padding:0;background:none;text-indent:0;overflow:visible;font-family:'EB Garamond',Georgia,serif;font-weight:500;font-size:30px;line-height:1.1;color:var(--ink);text-decoration:none;outline-offset:4px;box-shadow:none}
+.ce-login h1 a::before{content:"";width:56px;height:56px;border-radius:15px;background:var(--ce-icon,none) center/cover no-repeat,var(--acc);box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.ce-login h1 a:not([style]):hover{color:var(--ink)}
+.ce-login h1 a:focus{box-shadow:none}
+
+/* WordPress's form becomes part of the window */
+.ce-login #loginform,.ce-login #lostpasswordform,.ce-login #registerform,.ce-login #resetpassform,.ce-login #ce2faform,.ce-login form{margin:0;padding:0;background:none;border:0;box-shadow:none;overflow:visible}
+.ce-login form p{margin:0 0 14px}
+.ce-login label{color:var(--ink2);font-size:13px;font-weight:500;line-height:1.5}
+.ce-login form .input,.ce-login input[type=text],.ce-login input[type=email],.ce-login input[type=password],.ce-login input[type=number]{width:100%;min-height:46px;margin:6px 0 0;padding:0 14px;box-sizing:border-box;border:1px solid var(--field-line);border-radius:11px;background:var(--field);color:var(--ink);font-size:16px;line-height:1.3;box-shadow:none;transition:border-color .15s,box-shadow .15s}
+.ce-login form .input:focus,.ce-login input:focus{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 28%,transparent);outline:0}
+.ce-login .user-pass-wrap{margin-bottom:14px}
+.ce-login .wp-pwd{position:relative}
+.ce-login .wp-pwd .input{padding-right:48px}
+.ce-login .button.wp-hide-pw{position:absolute;right:4px;top:6px;width:40px;height:40px;min-height:0;margin:0;border:0;border-radius:9px;background:transparent;color:var(--mute);box-shadow:none}
+.ce-login .button.wp-hide-pw:hover,.ce-login .button.wp-hide-pw:focus{color:var(--ink);background:color-mix(in srgb,var(--ink) 8%,transparent);box-shadow:none}
+.ce-login .button.wp-hide-pw .dashicons{top:0;width:20px;height:20px;font-size:20px}
+.ce-login .forgetmenot{float:none;display:flex;align-items:center;gap:8px;margin:2px 0 18px}
+.ce-login .forgetmenot label{font-weight:400;color:var(--ink2)}
+.ce-login input[type=checkbox]{width:18px;height:18px;min-height:0;margin:0;border-radius:5px;border:1px solid var(--field-line);background:var(--field);box-shadow:none}
+.ce-login input[type=checkbox]:checked{background:var(--acc);border-color:var(--acc)}
+.ce-login input[type=checkbox]:checked::before{content:"";display:block;width:100%;height:100%;margin:0;background:var(--acc-ink);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") center/70% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") center/70% no-repeat}
+.ce-login .submit{float:none;clear:both;margin:0}
+.ce-login .button-primary,.ce-login #wp-submit{float:none;width:100%;min-height:46px;margin:0;padding:0 18px;border:0;border-radius:11px;background:var(--acc);color:var(--acc-ink);font-size:15px;font-weight:600;line-height:1;text-shadow:none;box-shadow:0 1px 2px rgba(0,0,0,.12);cursor:pointer;transition:filter .15s,transform .1s}
+.ce-login .button-primary:hover,.ce-login .button-primary:focus{background:var(--acc);color:var(--acc-ink);filter:brightness(1.07)}
+.ce-login .button-primary:focus-visible{box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 35%,transparent);outline:0}
+.ce-login .button-primary:active{transform:scale(.99)}
+.ce-login .button-primary[disabled]{opacity:.6;cursor:default}
+.ce-login .button:not(.button-primary):not(.wp-hide-pw){border-radius:10px;min-height:40px;border:1px solid var(--field-line);background:var(--field);color:var(--ink);box-shadow:none}
+.ce-login .button-link{color:var(--acc);font-weight:500}
+
+/* messages */
+.ce-login .message,.ce-login .notice,.ce-login #login_error,.ce-login .success{margin:0 0 18px;padding:12px 14px;border:0;border-radius:11px;background:color-mix(in srgb,var(--acc) 12%,transparent);color:var(--ink);box-shadow:none;font-size:13.5px;line-height:1.5}
+.ce-login #login_error,.ce-login .notice-error{background:color-mix(in srgb,var(--bad) 14%,transparent)}
+.ce-login #login_error strong{color:var(--bad)}
+.ce-login .notice-success,.ce-login .success{background:color-mix(in srgb,var(--good) 14%,transparent)}
+.ce-login .notice p,.ce-login .message p{margin:0}
+.ce-login .indicator-hint,.ce-login .description{color:var(--mute);font-size:12.5px}
+.ce-login #pass-strength-result{margin:8px 0 0;border-radius:8px;border:0}
+
+/* the links under the form, inside the window */
+.ce-login #nav,.ce-login #backtoblog,.ce-login .privacy-policy-page-link{margin:16px 0 0;padding:0;text-align:center;font-size:13px}
+.ce-login #nav{padding-top:16px;border-top:1px solid var(--line)}
+.ce-login #backtoblog{margin-top:8px}
+.ce-login #nav a,.ce-login #backtoblog a,.ce-login .privacy-policy-page-link a{color:var(--mute);text-decoration:none}
+.ce-login #nav a:hover,.ce-login #backtoblog a:hover,.ce-login .privacy-policy-page-link a:hover{color:var(--ink);text-decoration:underline}
+.ce-login .language-switcher{position:relative;z-index:2;margin:18px 0 0;padding:0}
+.ce-login .language-switcher form{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:12px;background:rgba(0,0,0,.28);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.ce-login .language-switcher label .dashicons{color:#fff}
+.ce-login .language-switcher select{border-radius:8px;min-height:34px}
+.ce-login .ce-login-foot{position:fixed;right:18px;bottom:14px;z-index:3;margin:0;font-size:12px;color:rgba(255,255,255,.75);text-shadow:0 1px 6px rgba(0,0,0,.5)}
+
+/* robots only */
+
+/* captchas (ours and other plugins'): room for the 304 px widgets, centred */
+.ce-login .ce-l-cap{margin:0 0 14px}
+.ce-login .g-recaptcha,.ce-login .h-captcha,.ce-login .cf-turnstile,.ce-login .frc-captcha{display:flex;justify-content:center;margin:0 auto 14px;max-width:100%}
+.ce-login .ce-l-cap-msg{margin:-6px 0 12px;color:var(--bad);font-size:13px;text-align:center}
+
+/* passkeys */
+.ce-login .ce-or{margin:18px 0 14px;color:var(--mute)}
+.ce-login .ce-or::before,.ce-login .ce-or::after{background:var(--line)}
+.ce-login .ce-pk-btn{gap:9px;min-height:46px;border-color:var(--field-line);border-radius:11px;background:var(--field);color:var(--ink);font:600 15px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;transition:background .15s,border-color .15s}
+.ce-login .ce-pk-btn svg{width:18px;height:18px}
+.ce-login .ce-pk-btn:hover{border-color:var(--acc)}
+.ce-login .ce-pk-btn:focus-visible{outline:0;box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 30%,transparent)}
+.ce-login .ce-pk-msg{margin:10px 0 0;font-size:13px;text-align:center;color:var(--mute)}
+.ce-login .ce-pk-msg.is-bad{color:var(--bad)}
+
+@media (max-width:480px){body.login.ce-login{padding:64px 12px 56px;justify-content:flex-start}.ce-login #login{padding:32px 22px 22px;border-radius:16px}.ce-login .ce-login-foot{display:none}}
+.ce-login h1 a::before{display:flex;align-items:center;justify-content:center;color:#fff;font-family:'EB Garamond',Georgia,serif;font-size:30px;font-weight:500;line-height:1}
+body.login.ce-login #login form p,body.login.ce-login #login .user-pass-wrap{margin:0 0 16px}
+body.login.ce-login #login form .forgetmenot{margin:0 0 18px}
+body.login.ce-login #login form p.submit{margin:0}
+body.login.ce-login #login form .ce-hp{margin:0}
+body.login.ce-login form label{display:block;margin-bottom:0}
+body.login.ce-login form .forgetmenot label{display:inline}
+.ce-login input[type=checkbox]:focus-visible{outline:2px solid var(--acc);outline-offset:2px}

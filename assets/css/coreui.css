@@ -1,0 +1,248 @@
+/* Essentials UI+ — WordPress settings screens in the Core Essentials design. Scoped to .ce-ui, which coreui.js adds to the screen's .wrap. */
+body.ce-coreui #wpbody-content>.wrap:not(.ce-ui){opacity:0;animation:ce-reveal 0s 1s forwards}
+@keyframes ce-reveal{to{opacity:1}}
+body.ce-coreui #wpcontent,body.ce-coreui #wpfooter{background:var(--ce-bg,#f6f7f7)}
+html.ce-dark body.ce-coreui{--ce-bg:#1a1b1e}
+.ce-ui--tabs{margin:24px 20px 4px 2px}.ce-ui--tabs .ce-tabs{margin:0}
+body.ce-coreui .privacy-settings-header{background:transparent}
+.ce-ui>h1.screen-reader-text+.wp-header-end{margin:0}
+.ce-ui .ce-tabs{margin-bottom:22px}
+
+/* notices that WordPress drops in */
+.ce-ui .notice,.ce-ui div.updated,.ce-ui div.error,.ce-ui .settings-error{margin:0 0 18px!important;border:0;border-radius:10px;box-shadow:none;padding:6px 14px;background:var(--a-t)}
+.ce-ui .notice-success,.ce-ui div.updated{background:rgba(52,199,89,.14)}
+.ce-ui .notice-error,.ce-ui div.error{background:rgba(255,59,48,.12)}
+.ce-ui .notice-warning{background:rgba(255,159,10,.15)}
+.ce-ui .notice p{margin:.4em 0;font-size:13.5px}
+
+/* cards */
+.ce-ui .ce-ui-card .form-table{margin:0}
+.ce-ui .ce-ui-card>p{color:var(--muted);max-width:78ch}
+.ce-ui .ce-ui-card>p:last-child{margin-bottom:0}
+.ce-ui .ce-card__head p{margin:4px 0 0}
+
+/* the form table becomes Core Essentials rows */
+.ce-ui .form-table,.ce-ui .form-table>tbody{display:block;width:100%}
+.ce-ui .form-table tr{display:grid;grid-template-columns:250px minmax(0,1fr);gap:8px 28px;padding:16px 0;border-top:1px solid var(--line)}
+.ce-ui .form-table tr:first-child{border-top:0;padding-top:4px}
+.ce-ui .form-table tr:last-child{padding-bottom:4px}
+.ce-ui .form-table th,.ce-ui .form-table td{display:block;width:auto;padding:0;margin:0;font-size:13.5px;line-height:1.55}
+.ce-ui .form-table th{font-weight:500;color:var(--ink);padding-top:7px}
+.ce-ui .form-table th label{font-weight:500}
+.ce-ui .form-table td>:first-child{margin-top:0}
+.ce-ui .form-table td fieldset label{display:inline-flex;align-items:center;gap:7px;margin:3px 0!important;line-height:1.5}
+.ce-ui .form-table td fieldset p{margin:6px 0}
+.ce-ui .form-table td p.description,.ce-ui p.description,.ce-ui .description{color:var(--muted);font-size:12.5px;font-style:normal;margin-top:6px}
+.ce-ui .form-table td>br{display:none}
+.ce-ui .form-table tr.hidden,.js .ce-ui .form-table tr.hide-if-js,.ce-ui .form-table tr[hidden]{display:none}
+@media(max-width:800px){.ce-ui .form-table tr{grid-template-columns:minmax(0,1fr)}}
+/* Long unbreakable bits (a fieldset's min-content, permalink tags in <code>) must not widen the page on phones. */
+.ce-ui .form-table td,.ce-ui .form-table th,.ce-ui .form-table fieldset{min-width:0}
+@media(max-width:1100px){body .ce-ui .form-table td code{white-space:normal;overflow-wrap:anywhere}.ce-ui .form-table input.regular-text,.ce-ui .form-table input.code{max-width:100%}}
+
+/* inputs */
+.ce-ui input.small-text{width:90px!important;max-width:90px}
+.ce-ui input.regular-text{max-width:420px}
+.ce-ui input.large-text,.ce-ui textarea.large-text{max-width:640px}
+.ce-ui input.code{font-family:var(--mono)}
+.ce-ui input[type=checkbox],.ce-ui input[type=radio]{margin:0}
+.ce-ui select{width:auto;min-width:220px}
+.ce-ui #timezone_string,.ce-ui #WPLANG{min-width:280px}
+.ce-ui .form-table td code{white-space:nowrap}
+.ce-ui .date-time-doc,.ce-ui .example{color:var(--muted)}
+.ce-ui fieldset.ce-inline,.ce-ui .form-table .available-structure-tags ul{display:flex;flex-wrap:wrap;gap:6px;padding:0;list-style:none}
+.ce-ui .available-structure-tags .button{margin:0}
+.ce-ui .permalink-structure input[type=text]{max-width:520px}
+.ce-ui #permalink-input-custom-structure{display:flex}
+.ce-ui .avatar{border-radius:50%;vertical-align:middle;margin-right:6px}
+
+/* buttons */
+.wp-core-ui .ce-ui .button,.wp-core-ui .ce-ui .button-secondary{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:3px 15px;border-radius:8px;border:1px solid var(--field);background:var(--field-bg);color:var(--ink);font:500 13px var(--sans);box-shadow:none;text-shadow:none;transition:background .12s,border-color .12s}
+.wp-core-ui .ce-ui .button:hover,.wp-core-ui .ce-ui .button-secondary:hover{background:var(--soft);border-color:#c0c0c5;color:var(--ink)}
+.wp-core-ui .ce-ui .button:focus{box-shadow:0 0 0 3px var(--a-r);outline:0;border-color:var(--a)}
+.wp-core-ui .ce-ui .button-primary,.wp-core-ui .ce-ui .button.button-primary{background:var(--a);border-color:var(--a);color:var(--a-on);padding:5px 18px;font-size:13.5px}
+.wp-core-ui .ce-ui .button-primary:hover,.wp-core-ui .ce-ui .button.button-primary:hover{background:var(--a-d);border-color:var(--a-d);color:var(--a-on)}
+.ce-ui p.submit{margin:0;padding:16px 0 6px}
+
+/* the tab bar picks up the plugin's sliding pill (admin.js) */
+.ce-ui .ce-tabs a:focus{box-shadow:none;outline:0}
+.ce-ui .ce-tabs a:focus-visible{box-shadow:0 0 0 3px var(--a-r)}
+
+/* ---- Posts and Pages lists ---- */
+.ce-top--row{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;clear:both}
+.ce-ui--list{margin-top:14px}
+.ce-ui--list .wp-header-end{margin:0}
+#wpbody .ce-ui--list .page-title-action{position:static;top:auto;margin:0 0 6px;padding:8px 20px;min-height:0;border:0;border-radius:8px;background:var(--a);color:var(--a-on)!important;font:600 13.5px var(--sans);text-shadow:none;box-shadow:none;transition:filter .15s,transform .15s}
+#wpbody .ce-ui--list .page-title-action:hover{filter:brightness(1.08);background:var(--a);color:var(--a-on)!important}
+#wpbody .ce-ui--list .page-title-action:active{transform:scale(.97)}
+.ce-ui--list .subtitle{display:block;margin:-10px 0 14px;color:var(--muted)}
+#wpbody .ce-ui--list ul.subsubsub{display:inline-flex;flex-wrap:wrap;float:left;gap:2px;margin:0 0 16px;padding:3px;background:var(--seg);border-radius:11px;font-size:0;color:transparent;line-height:1}
+#wpbody .ce-ui--list ul.subsubsub li{font-size:0;margin:0;padding:0}
+#wpbody .ce-ui--list ul.subsubsub a{display:block;padding:6px 13px;border-radius:8px;font:500 13px/1.3 var(--sans);color:var(--ink)!important;text-decoration:none;transition:background .15s}
+#wpbody .ce-ui--list ul.subsubsub a:hover{background:rgba(255,255,255,.35)}
+html.ce-dark #wpbody .ce-ui--list ul.subsubsub a:hover{background:rgba(255,255,255,.07)}
+#wpbody .ce-ui--list ul.subsubsub a .count{color:var(--muted);font-weight:400}
+#wpbody .ce-ui--list ul.subsubsub a.current{background:var(--seg-on);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.ce-ui--list p.search-box{margin:0 0 16px;display:flex;gap:6px;align-items:center;float:right}
+.ce-ui--list .tablenav.top{clear:both}
+.ce-ui--list p.search-box input[type=search]{width:240px;max-width:100%;min-height:36px;border-radius:8px;padding:5px 16px}
+.ce-ui--list .tablenav{height:auto;min-height:36px;margin:16px 0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ce-ui--list .tablenav .actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:0;float:none}
+.ce-ui--list .tablenav .tablenav-pages{margin:0 0 0 auto;float:none}
+.ce-ui--list .tablenav br.clear{display:none}
+.ce-ui--list .tablenav select,.ce-ui--list .tablenav input[type=text],.ce-ui--list .tablenav input[type=number]{width:auto;max-width:220px;min-width:0;margin:0}
+.ce-ui--list .tablenav .actions select{min-width:150px}
+.ce-ui--list .tablenav-pages .pagination-links a,.ce-ui--list .tablenav-pages .tablenav-pages-navspan{border-radius:8px;min-width:36px;min-height:36px;display:inline-flex;align-items:center;justify-content:center;background:var(--field-bg);border:1px solid var(--field);color:var(--ink)}
+.ce-ui--list .tablenav-pages .current-page{width:44px}
+#wpbody .ce-ui--list .wp-list-table{border:0;border-radius:var(--r);overflow:hidden;background:var(--card);box-shadow:var(--shadow);border-collapse:separate;border-spacing:0}
+#wpbody .ce-ui--list .wp-list-table thead th,#wpbody .ce-ui--list .wp-list-table thead td{background:transparent;border-bottom:1px solid var(--line);color:var(--muted);font:500 12.5px var(--sans);padding:12px}
+#wpbody .ce-ui--list .wp-list-table thead th a,#wpbody .ce-ui--list .wp-list-table thead th a span{color:var(--muted)!important}
+#wpbody .ce-ui--list .wp-list-table thead th.sorted a,#wpbody .ce-ui--list .wp-list-table thead th.sorted a span{color:var(--ink)!important}
+#wpbody .ce-ui--list .wp-list-table tfoot{display:none}
+#wpbody .ce-ui--list .wp-list-table tbody tr{background:var(--card)!important;transition:background .15s}
+#wpbody .ce-ui--list .wp-list-table tbody tr:hover{background:var(--hover)!important}
+#wpbody .ce-ui--list .wp-list-table tbody td,#wpbody .ce-ui--list .wp-list-table tbody th{border-top:1px solid var(--line);padding:14px 12px;color:var(--ink2);box-shadow:none}
+#wpbody .ce-ui--list .wp-list-table tbody tr:first-child td,#wpbody .ce-ui--list .wp-list-table tbody tr:first-child th{border-top:0}
+#wpbody .ce-ui--list .wp-list-table .check-column{padding:14px 0;width:48px;text-align:center}
+#wpbody .ce-ui--list .wp-list-table thead .check-column{padding:12px 0}
+#wpbody .ce-ui--list .row-title{font:600 14px var(--sans);color:var(--ink)!important}
+#wpbody .ce-ui--list .post-state{color:var(--muted);font-weight:500}
+#wpbody .ce-ui--list .row-actions{color:var(--faint);font-size:12.5px}
+#wpbody .ce-ui--list .column-author a,#wpbody .ce-ui--list .column-categories a,#wpbody .ce-ui--list .column-tags a{color:var(--ink2)!important}
+#wpbody .ce-ui--list .column-author a:hover,#wpbody .ce-ui--list .column-categories a:hover,#wpbody .ce-ui--list .column-tags a:hover{color:var(--a)!important}
+#wpbody .ce-ui--list .column-date{color:var(--muted)}
+#wpbody .ce-ui--list .post-com-count-approved .comment-count-approved{background:var(--seg);color:var(--ink);border-radius:8px}
+#wpbody .ce-ui--list .post-com-count-approved:after{display:none}
+#wpbody .ce-ui--list .no-items td{padding:40px 12px;text-align:center;color:var(--muted)}
+#wpbody .ce-ui--list .inline-edit-row td{background:var(--card)}
+
+/* Match native pressed/focus/disabled specificity so controls never flash back to WordPress styles. */
+.wp-core-ui .ce-ui .button:active,.wp-core-ui .ce-ui .button-secondary:active{background:var(--soft);border-color:var(--a);color:var(--ink);box-shadow:none;transform:none}
+.wp-core-ui .ce-ui .button-primary:focus,.wp-core-ui .ce-ui .button-primary:active{background:var(--a-d);border-color:var(--a-d);color:var(--a-on)}
+.wp-core-ui .ce-ui .button:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.wp-core-ui .ce-ui .button:disabled,.wp-core-ui .ce-ui .button[disabled]{background:var(--soft)!important;color:var(--muted)!important;border-color:var(--field)!important;box-shadow:none;cursor:default}
+.wp-core-ui .ce-ui .button,.wp-core-ui .ce-ui .button:active,.wp-core-ui .ce-ui .button:focus{border-radius:8px;min-height:36px;line-height:1.4;text-decoration:none}
+#wpbody .ce-ui--list .page-title-action:focus{background:var(--a);border-radius:8px;outline:2px solid var(--a);outline-offset:3px}
+#wpbody .ce-ui--list .wp-list-table thead th.sortable,#wpbody .ce-ui--list .wp-list-table thead th.sorted{padding:0}
+#wpbody .ce-ui--list .wp-list-table thead th.sortable>a,#wpbody .ce-ui--list .wp-list-table thead th.sorted>a{padding:12px}
+#wpbody .ce-ui--list .wp-list-table .check-column input{margin:0;vertical-align:middle}
+#wpbody .ce-ui--list .wp-list-table tbody .column-primary{overflow-wrap:anywhere}
+.ce-ui--list .tablenav .actions input[type=submit]{margin:0}
+.ce-ui--list .tablenav .actions select{max-width:220px}
+.ce-ui--list .tablenav-pages .pagination-links{display:inline-flex;align-items:center;gap:4px;vertical-align:middle}
+.ce-ui--list .tablenav-pages .pagination-links a,.ce-ui--list .tablenav-pages .tablenav-pages-navspan{padding:0 6px;line-height:1}
+.ce-ui--list .tablenav-pages .paging-input{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.ce-ui--list .tablenav-pages .current-page{padding:5px 6px;margin:0}
+/* Keep Quick Edit in its native column layout; the settings-field widths do not apply here. */
+.ce-ui--list .inline-edit-row fieldset input[type=text],.ce-ui--list .inline-edit-row fieldset textarea{width:100%;max-width:none;min-width:0}
+.ce-ui--list .inline-edit-row fieldset .timestamp-wrap input{width:auto;min-height:30px;padding:3px}
+.ce-ui--list .inline-edit-row fieldset select{width:auto;min-width:0;max-width:100%;min-height:30px;padding:3px 28px 3px 8px}
+@media(max-width:782px){
+  #wpbody .ce-ui--list ul.subsubsub{float:none;margin-bottom:12px}
+  .ce-ui--list p.search-box{float:none;clear:both;width:100%;max-width:100%}
+  .ce-ui--list p.search-box input[type=search]{flex:1;min-width:0;width:auto}
+  .ce-ui--list .tablenav{gap:12px;justify-content:space-between}
+  .ce-ui--list .tablenav .actions{max-width:100%}
+  .ce-ui--list .tablenav .actions select{min-width:0;max-width:200px}
+  .ce-ui--list .tablenav .tablenav-pages{margin:0;max-width:100%}
+  #wpbody .ce-ui--list .wp-list-table .check-column{width:44px;flex-basis:44px;padding:14px 0}
+  #wpbody .ce-ui--list .wp-list-table tbody .column-primary{padding-right:50px}
+  #wpbody .ce-ui--list .wp-list-table tr:not(.inline-edit-row):not(.no-items) .column-primary~td:not(.check-column){padding:8px 12px 8px 35%;border-top:0}
+  #wpbody .ce-ui--list .wp-list-table .inline-edit-row td{width:100%}
+}
+
+/* ---- header actions (Add, and WooCommerce's Export and Import) ---- */
+.ce-top__actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 6px}
+#wpbody .ce-ui--list .ce-top__actions .page-title-action{margin:0}
+#wpbody .ce-ui .ce-top__actions .page-title-action.is-ghost,#wpbody .ce-ui .ce-top__actions .page-title-action~.page-title-action{background:var(--field-bg);color:var(--ink)!important;border:1px solid var(--field);box-shadow:none;padding:7px 16px;font-weight:500}
+#wpbody .ce-ui .ce-top__actions .page-title-action.is-ghost:hover,#wpbody .ce-ui .ce-top__actions .page-title-action~.page-title-action:hover{background:var(--soft);filter:none}
+#wpbody .ce-ui--user .ce-top__actions .page-title-action{position:static;top:auto;margin:0;padding:8px 20px;min-height:0;border:0;border-radius:8px;background:var(--a);color:var(--a-on)!important;font:600 13.5px var(--sans);text-shadow:none}
+
+/* ---- Plugins (beta) ---- */
+#wpbody .ce-ui--plugins .plugins tbody td,#wpbody .ce-ui--plugins .plugins tbody th{background:transparent!important}
+#wpbody .ce-ui--plugins .plugins th.check-column{border-left:0!important}
+#wpbody .ce-ui--plugins .plugins tr.active{background:color-mix(in srgb,var(--a) 5%,var(--card))!important}
+#wpbody .ce-ui--plugins .plugins tr.active>th.check-column{box-shadow:inset 3px 0 0 var(--a)}
+#wpbody .ce-ui--plugins .plugins tr.active:hover,#wpbody .ce-ui--plugins .plugins tr.inactive:hover{background:var(--hover)!important}
+#wpbody .ce-ui--plugins .plugins .plugin-title strong{font:600 14px var(--sans);color:var(--ink)}
+#wpbody .ce-ui--plugins .plugins tr.inactive .plugin-title strong{color:var(--ink2);font-weight:500}
+#wpbody .ce-ui--plugins .plugins .row-actions{position:static;left:auto;color:var(--faint)}
+#wpbody .ce-ui--plugins .plugins .plugin-description p{margin:0 0 6px;color:var(--ink2)}
+#wpbody .ce-ui--plugins .plugins .plugin-version-author-uri{color:var(--muted);font-size:12.5px}
+#wpbody .ce-ui--plugins .plugins .plugin-version-author-uri a{color:var(--muted)}
+#wpbody .ce-ui--plugins .plugins .plugin-version-author-uri a:hover{color:var(--a)}
+#wpbody .ce-ui--plugins .plugins .column-auto-updates{color:var(--muted);font-size:12.5px}
+/* the update notice stays joined to its plugin */
+#wpbody .ce-ui--plugins .plugins tr.update>td,#wpbody .ce-ui--plugins .plugins tr.update>th{box-shadow:none}
+#wpbody .ce-ui--plugins .plugins tr.plugin-update-tr>td{border-top:0!important;padding:0 12px 14px 60px;box-shadow:none}
+#wpbody .ce-ui--plugins .plugins tr.plugin-update-tr.active{background:color-mix(in srgb,var(--a) 5%,var(--card))!important}
+#wpbody .ce-ui--plugins .plugins tr.plugin-update-tr.active>td{box-shadow:inset 3px 0 0 var(--a)}
+#wpbody .ce-ui--plugins .plugins .plugin-update-tr .update-message{margin:0!important;padding:8px 12px!important;border-radius:8px!important;border:0!important}
+#wpbody .ce-ui--plugins .plugins .plugin-update-tr .update-message p{margin:0;font-size:13px}
+#wpbody .ce-ui--plugins .plugins .plugin-update-tr .update-message p:before{margin-right:4px}
+#wpbody .ce-ui--plugins .plugins tr.deleted td{color:var(--muted)}
+@media(max-width:782px){#wpbody .ce-ui--plugins .plugins tr.plugin-update-tr>td{padding:0 12px 12px}}
+
+/* ---- Users (beta) ---- */
+#wpbody .ce-ui--users .users .column-username img{float:left;width:36px;height:36px;margin:1px 12px 0 0;border-radius:50%}
+#wpbody .ce-ui--users .users .column-username strong a{font:600 14px var(--sans);color:var(--ink)!important}
+#wpbody .ce-ui--users .users .column-email a{color:var(--ink2)!important}
+#wpbody .ce-ui--users .users .column-email a:hover{color:var(--a)!important}
+#wpbody .ce-ui--users .users .column-role{color:var(--ink2)}
+#wpbody .ce-ui--users .users .column-posts{text-align:left}
+#wpbody .ce-ui--users .users .column-posts a{display:inline-block;min-width:22px;padding:1px 8px;border-radius:8px;background:var(--seg);color:var(--ink)!important;text-align:center;font-variant-numeric:tabular-nums}
+#wpbody .ce-ui--users .users .column-name{color:var(--ink2)}
+
+/* ---- Products (beta, WooCommerce) ---- */
+#wpbody .ce-ui--product .wp-list-table .column-thumb{width:64px;white-space:nowrap}
+#wpbody .ce-ui--product .wp-list-table .column-thumb img{width:40px;height:40px;object-fit:cover;border-radius:8px;box-shadow:0 0 0 1px var(--line)}
+#wpbody .ce-ui--product .wp-list-table .column-name .row-title{font:600 14px var(--sans)}
+#wpbody .ce-ui--product .wp-list-table .column-sku,#wpbody .ce-ui--product .wp-list-table .column-date{color:var(--muted)}
+#wpbody .ce-ui--product .wp-list-table .column-price{font-variant-numeric:tabular-nums;color:var(--ink)}
+#wpbody .ce-ui--product .wp-list-table .column-price del{color:var(--faint)}
+#wpbody .ce-ui--product .wp-list-table .column-price ins{text-decoration:none}
+#wpbody .ce-ui--product .wp-list-table mark.instock,#wpbody .ce-ui--product .wp-list-table mark.outofstock,#wpbody .ce-ui--product .wp-list-table mark.onbackorder{display:inline-block;padding:1px 8px;border-radius:6px;background:var(--soft);font-weight:500;font-size:12px}
+#wpbody .ce-ui--product .wp-list-table mark.instock{background:color-mix(in srgb,var(--ok) 12%,transparent);color:var(--ok)}
+#wpbody .ce-ui--product .wp-list-table mark.outofstock{background:color-mix(in srgb,var(--bad) 10%,transparent);color:var(--bad)}
+#wpbody .ce-ui--product .wp-list-table mark.onbackorder{background:color-mix(in srgb,var(--warn) 14%,transparent);color:var(--warn)}
+#wpbody .ce-ui--product .wp-list-table .column-product_cat a,#wpbody .ce-ui--product .wp-list-table .column-product_tag a{color:var(--ink2)!important}
+#wpbody .ce-ui--product .tablenav .actions .select2-container{min-width:180px}
+.ce-ui--product .woocommerce-BlankState{margin:0 0 18px;padding:48px 24px;border-radius:var(--r);background:var(--card);box-shadow:var(--shadow);text-align:center}
+
+/* ---- Profile, Edit User, Add User (beta) ---- */
+.ce-ui--user .ce-top--row .ce-top__title{flex:1;min-width:260px}
+.ce-ui.ce-ui--user>p,.ce-ui--user #ajax-response{max-width:78ch;color:var(--muted)}
+.ce-ui--user form>.ce-ui-card{margin-bottom:18px}
+.ce-ui--user .user-profile-picture img,.ce-ui--user .form-table .avatar{width:64px;height:64px;border-radius:50%}
+.ce-ui--user .user-profile-picture .description{margin-top:8px}
+.ce-ui--user #color-picker{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;max-width:760px}
+.ce-ui--user #color-picker .color-option{float:none;width:auto;margin:0;padding:8px 10px;border-radius:10px;border:1px solid var(--line);box-sizing:border-box;cursor:pointer;transition:border-color .15s,background .15s}
+.ce-ui--user #color-picker .color-option:hover{border-color:var(--field)}
+.ce-ui--user #color-picker .color-option.selected{border-color:var(--a);background:var(--a-t)}
+.ce-ui--user #color-picker .color-option label{margin:0 0 6px!important;font-weight:500}
+.ce-ui--user #color-picker .color-option input[type=radio]{margin:0 4px 0 0;vertical-align:middle}.ce-ui--user #color-picker .color-option label{display:inline-block;vertical-align:middle}
+.ce-ui--user #color-picker .color-palette{width:100%;border-radius:6px;overflow:hidden}
+.ce-ui--user #color-picker .color-palette td{height:18px}
+.ce-ui--user .wp-pwd{margin-top:0}
+.ce-ui--user .wp-pwd .button,.ce-ui--user .wp-generate-pw{margin:6px 6px 0 0}
+.ce-ui--user .password-input-wrapper{display:inline-block}
+.ce-ui--user #pass1,.ce-ui--user #pass1-text{min-height:36px;border-radius:8px}
+.ce-ui--user #pass-strength-result{border-radius:8px;margin-top:6px}
+.ce-ui--user textarea#description{max-width:640px;width:100%;border-radius:8px}
+.ce-ui--user .ce-ui-card .wp-list-table{border:1px solid var(--line);border-radius:10px;box-shadow:none;overflow:hidden;border-collapse:separate;border-spacing:0}
+.ce-ui--user .ce-ui-card .wp-list-table thead th,.ce-ui--user .ce-ui-card .wp-list-table thead td{background:transparent;border-bottom:1px solid var(--line);color:var(--muted);font-weight:500}
+.ce-ui--user .ce-ui-card .wp-list-table tfoot{display:none}
+.ce-ui--user .create-application-password .form-field{display:flex;flex-direction:column;gap:6px;max-width:420px}
+.ce-ui--user .create-application-password .form-field input{max-width:none}
+.ce-ui--user .application-passwords-list-table-wrapper{margin-top:16px}
+.ce-ui--user .new-application-password-notice{border-radius:10px}
+.ce-ui--user #createuser .form-table th .description{display:inline;margin:0;font-weight:400}
+/* Plugins: search sits on the filter row, its label read out but not shown */
+.ce-ui--plugins form.search-plugins{float:right;margin:0}
+.ce-ui--plugins form.search-plugins p.search-box{float:none}
+.ce-ui--plugins p.search-box label:not(.screen-reader-text){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ce-ui--plugins form#bulk-action-form{clear:both}
+#wpbody .ce-ui--users .users .column-posts{color:var(--muted)}
+
+/* 1.11.2: lists (Posts, Pages, Users, Products, Comments) use the whole screen, like WordPress; forms keep a readable width */
+.ce-wrap.ce-ui--list{max-width:none}

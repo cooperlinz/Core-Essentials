@@ -1,0 +1,43 @@
+/* Core Essentials forms. Loaded only on pages that show a form (the cookie popup has its own file, cookie.css). */
+.ce-f{box-sizing:border-box;--f-accent:var(--wp--preset--color--primary,#1f6bff);--f-bg:#fff;--f-line:#8c8f94;--f-radius:8px;font-family:inherit;color:inherit;max-width:100%}
+.ce-f *{box-sizing:border-box}
+.ce-f--dark{--f-bg:#161a22;--f-line:#3a4152;background:#0e1118;color:#eef1f7;padding:24px;border-radius:12px}
+.ce-f--light{background:#f6f8fc;color:#14171f;padding:24px;border-radius:12px}
+.ce-f--blue{background:#05070d;color:#fff;padding:24px;border-radius:12px;--f-accent:#4d8dff;--f-bg:#0e1424;--f-line:#2a3556}
+.ce-f__grid{display:flex;flex-wrap:wrap;gap:var(--f-row-gap,16px) var(--f-col-gap,16px)}
+.ce-f__field{flex:1 1 100%;min-width:0}
+.ce-f__field[hidden]{display:none}
+.ce-f__w-half{flex-basis:calc(50% - var(--f-col-gap,16px) / 2);flex-grow:0}.ce-f__w-third{flex-basis:calc(33.333% - var(--f-col-gap,16px) * 2 / 3);flex-grow:0}
+@media(max-width:640px){.ce-f__w-half,.ce-f__w-third{flex-basis:100%}}
+.ce-f__label{display:block;font-weight:600;margin-bottom:6px}
+.ce-f--lbl-inside .ce-f__field:not([data-type=radio]):not([data-type=checkbox]):not([data-type=select]):not([data-type=date]):not([data-type=file]) .ce-f__label{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
+.ce-f.is-sent>:not(.ce-f__msg){display:none!important}
+.ce-f.is-sent .ce-f__msg{margin-top:0}
+.ce-f__req{color:#c42b3a}
+.ce-f input[type=text],.ce-f input[type=email],.ce-f input[type=tel],.ce-f input[type=url],.ce-f input[type=number],.ce-f input[type=date],.ce-f select,.ce-f textarea{width:100%;font:inherit;color:inherit;background:var(--f-bg);border:1px solid var(--f-line);border-radius:var(--f-radius);padding:10px 12px;min-height:44px}
+.ce-f textarea{min-height:120px;resize:vertical}
+.ce-f input:focus,.ce-f select:focus,.ce-f textarea:focus{outline:2px solid var(--f-accent);outline-offset:1px;border-color:var(--f-accent)}
+.ce-f input[type=checkbox],.ce-f input[type=radio]{accent-color:var(--f-accent)}
+.ce-f__opts{display:flex;flex-direction:column;gap:6px}
+.ce-f__opt{display:flex;gap:9px;align-items:flex-start;font-weight:400;cursor:pointer}
+.ce-f__opt input{margin-top:.3em}
+.ce-f__help{display:block;margin-top:4px;opacity:.8;font-size:.88em}
+.ce-f__err{display:block;color:#d23b4a;font-size:.88em;margin-top:4px}
+.ce-f__field.is-invalid input,.ce-f__field.is-invalid select,.ce-f__field.is-invalid textarea{border-color:#d23b4a}
+.ce-f__heading{margin:8px 0 0}
+.ce-f__hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+.ce-f__btn{margin-top:18px;cursor:pointer;min-height:44px}
+.ce-f__btn:not(.wp-element-button){font:inherit;font-weight:600;background:var(--f-accent);color:#fff;border:0;padding:12px 26px}
+.ce-f--inherit:has(.wp-element-button){--f-accent:currentColor}
+.ce-f__btn:focus-visible{outline:2px solid var(--f-accent);outline-offset:3px}
+.ce-f__btn:hover{filter:brightness(1.08)}
+.ce-f__btn:disabled{opacity:.6;cursor:wait}
+.ce-f__msg{margin-top:14px;border-radius:var(--f-radius)}
+.ce-f__msg.is-ok,.ce-f__msg.is-bad{padding:12px 14px}
+.ce-f__msg.is-ok{background:#e4f6ec;color:#0c5a3b}
+.ce-f__msg.is-bad{background:#fde7ea;color:#8c1f2b}
+/* frosted glass style, and room for the captcha widget */
+.ce-f--glass{--f-bg:rgba(255,255,255,.55);--f-line:rgba(0,0,0,.12);--f-radius:12px;padding:26px;border-radius:22px;background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);box-shadow:0 18px 50px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.7),0 0 0 .5px rgba(0,0,0,.08);color:#1d1d1f}
+@media (prefers-color-scheme:dark){.ce-f--glass{--f-bg:rgba(255,255,255,.06);--f-line:rgba(255,255,255,.14);background:rgba(30,30,34,.6);color:#f5f5f7;box-shadow:0 18px 50px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.08),0 0 0 .5px rgba(255,255,255,.1)}}
+.ce-f .ce-f__btn:not(.wp-element-button){border-radius:8px}
+.ce-f__cap{margin:16px 0 4px;min-height:0}

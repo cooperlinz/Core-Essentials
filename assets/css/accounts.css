@@ -1,0 +1,55 @@
+/* Users › Spam accounts */
+.ce-acc__stats{margin-bottom:22px}
+.ce-acc__top{margin-bottom:22px;align-items:start}
+.ce-acc__filter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+.ce-acc__f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.ce-acc__f>span{font-size:12.5px;font-weight:500;color:var(--muted)}
+.ce-acc__f--wide{grid-column:1/-1}
+.ce-acc__f input:not([type=checkbox]),.ce-acc__f select{width:100%;max-width:none}
+.ce-acc__ticks input[type=checkbox]{flex:none;margin:0;position:relative;top:2px}
+.ce-acc__ticks{gap:8px}
+.ce-acc__ticks label{display:flex;gap:8px;align-items:baseline;font-size:13.5px}
+.ce-acc__ticks em{font-style:normal;color:var(--muted);font-size:12.5px}
+.ce-acc__go{flex-direction:row;gap:8px;align-items:center}
+.ce-acc__doms{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.ce-acc__doms a{position:relative;display:flex;justify-content:space-between;gap:12px;padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--ink);overflow:hidden;font-size:13.5px}
+.ce-acc__doms a:hover,.ce-acc__doms a.is-on{background:var(--hover)}
+.ce-acc__doms a.is-on{box-shadow:inset 0 0 0 1px var(--a)}
+.ce-acc__doms i{position:absolute;left:0;bottom:0;height:2px;background:var(--a);opacity:.55;border-radius:2px}
+.ce-acc__dn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ce-acc__dn em{font-style:normal;font-size:11.5px;color:var(--muted);margin-left:4px}
+.ce-acc__dn em.ce-acc__bk{color:var(--bad)}
+.ce-acc__dc{font-variant-numeric:tabular-nums;color:var(--muted)}
+.ce-acc__head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.ce-acc__head .ce-btn{flex:none}
+.ce-acc__all{background:var(--soft);border-radius:10px;padding:10px 14px;margin:0 0 12px;font-size:13.5px}
+.ce-acc__all .ce-link{margin:0;background:none;border:0;padding:0;color:var(--a);cursor:pointer;font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.ce-acc__cb{width:28px}
+.ce-acc__t td{vertical-align:middle}
+.ce-acc__t td:last-child{min-width:200px}
+.ce-acc__t th:nth-child(6),.ce-acc__t th:nth-child(7){white-space:nowrap}
+.ce-acc__sub{font-size:12.5px;color:var(--muted);margin-top:2px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ce-acc__mail,.ce-acc__url{max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ce-acc__none{color:var(--muted)}
+.ce-acc__nowrap{white-space:nowrap}
+.ce-acc__chip{display:inline-block;font-size:11.5px;line-height:1;padding:5px 8px;border-radius:999px;background:var(--soft);color:var(--muted);margin:2px 4px 2px 0;white-space:nowrap}
+.ce-acc__chip.is-hot{background:color-mix(in srgb,var(--bad) 12%,transparent);color:var(--bad)}
+.ce-acc__t tr.is-sel td{background:color-mix(in srgb,var(--a) 7%,transparent)}
+.ce-acc__pages{display:flex;gap:12px;align-items:center;justify-content:center;padding:18px 0 4px;color:var(--muted);font-size:13px}
+.ce-acc__ta{width:100%;font-family:var(--mono);font-size:13px}
+.ce-acc__dlg{border:0;padding:0;background:var(--card);color:var(--ink);border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.3);width:min(460px,calc(100vw - 32px))}
+.ce-acc__dlg::backdrop{background:rgba(10,12,16,.45);backdrop-filter:blur(3px)}
+.ce-acc__dlg form{padding:26px;text-align:center}
+.ce-acc__dlgi{width:52px;height:52px;border-radius:50%;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--bad) 12%,transparent);color:var(--bad)}
+.ce-acc__dlgi .ce-i{width:24px;height:24px}
+.ce-acc__dlg h3{margin:0 0 6px;font-size:18px;color:var(--ink)}
+.ce-acc__dlgp{margin:0 0 16px;color:var(--muted)}
+.ce-acc__opts{display:flex;flex-direction:column;gap:8px;text-align:left;background:var(--soft);border-radius:12px;padding:12px 14px;margin:0 0 18px;font-size:13.5px}
+.ce-acc__opts label{display:flex;gap:8px;align-items:center}
+.ce-acc__opts label[hidden]{display:none}
+.ce-acc__prog{margin:0 0 18px}
+.ce-acc__bar{height:8px;border-radius:99px;background:var(--soft);overflow:hidden}
+.ce-acc__bar i{display:block;height:100%;width:0;background:var(--bad);border-radius:99px;transition:width .3s}
+.ce-acc__prog p{margin:10px 0 0;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.ce-acc__dlga{display:flex;gap:8px;justify-content:center}
+@media(max-width:782px){.ce-acc__filter{grid-template-columns:1fr}.ce-acc__head{flex-direction:column}}
