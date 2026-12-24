@@ -1,0 +1,525 @@
+Core Essentials: full changelog
+
+= 3.6.0 =
+Five new admin colors, and a dark mode that covers the menu.
+
+* New admin colors in your profile, next to WordPress's own: Muted, Frost, Evergreen, Blackberry and Bubblegum. Each person picks their own. They color the sidebar, the toolbar, buttons and links, and load a smaller file than WordPress's colors do.
+* The Sidebar color switch in Essentials UI+ is gone. If yours was on Muted, everyone who works on the site now has the Muted color. Pick another one in your profile at any time.
+* Dark mode: the sidebar, its flyouts and the toolbar turn dark with everything else, whichever color you use. Your color stays on the item you are on. Before, they kept their light-mode colors, or melted into the page.
+* Dark mode: WooCommerce's coupon screen has no white line or box left, and the coupon code hint can be read.
+* WordPress's Light color: section names, your account and the toolbar can be read again. They were white on pale grey.
+* Toolbar: no more square behind the rounded highlight when you point at an item.
+* American spelling in one more place on the orders screen.
+
+= 3.5.2 =
+Lighter styles and small display fixes. Nothing you set changes.
+
+* Faster first view: while cookie consent is on, every page used to wait for one stylesheet that also held the form styles. The cookie popup now has its own small styles, printed in the page, so there is one file fewer to wait for. Form styles only load on pages with a form.
+* All stylesheets were read line by line. Rules nothing uses are gone, rules written twice are merged, and one font file is no longer shipped.
+* Media Studio: selected photos have a clear outline again, and photos lift when you point at them.
+* On a phone, the cookie popup stays clear of the browser's own bars.
+* Easier to read: hints in the command palette, notes in the account menu and font descriptions have more contrast. The font list shows which font the keyboard is on.
+* Dark mode: the Forms screens use the same background as every other screen.
+* List screens: the Add button lost a leftover blue glow. The beta product editor's heading matches the other screens.
+* The members-only notice and the cookie table keep their styling when the cookie popup is switched off.
+
+= 3.5.1 =
+Security, reliability and code review release. Nothing you set changes.
+
+* Passkeys: accounts that another plugin holds back (suspended, waiting for approval, not confirmed) can no longer sign in with a passkey.
+* Page cache: cached pages keep the security headers your other plugins send (content policy, HTTPS only, framing, noindex), pages with a one-time content policy number are not cached, and a visitor can never receive a half-written page.
+* Dashboard: titles of scheduled posts, email and entry counts, and server versions only show to people whose role covers them.
+* Form entries: attachments are found again after a site moves to another server. Exporting a very large number of entries no longer runs out of memory.
+* Database cleanup: a draft someone has just opened is never removed, and very large clean-ups work in slices instead of timing out.
+* Accounts: customers with store credit are kept when you delete spam accounts in bulk.
+* Lockouts: resetting one account's password no longer lifts a pause that was caused by guessing at someone else's.
+* Forms: a request that sends a list where an email address belongs no longer stops PHP.
+* The Orders tile opens the right list on stores that keep orders as posts.
+* Ready for PHP 8.4 and 8.5. Deleting the plugin from a network cleans up every site.
+
+= 3.5.0 =
+* New: Lockouts, under Settings › Security. See every wrong password and who is locked out, unlock or always block an address, search the log and export it as a CSV file.
+* Set your own limits: how many tries, how long the pause lasts, longer pauses for repeat offenders, and a limit per account when guesses come from many addresses.
+* Lists: addresses never locked out, addresses always blocked, and trap usernames that lock a robot out on its first try. Ranges and IPv6 work.
+* Allow or refuse sign-in by country (needs Cloudflare or WooCommerce's MaxMind database), limit new accounts per hour, and get an email when someone keeps trying.
+* Works on the WordPress and WooCommerce sign-in forms and XML-RPC. People see how many tries they have left.
+* Addresses and usernames in the log are encrypted, deleted after 30 days, and included in WordPress's personal data export and erase tools.
+* Sites behind Cloudflare now see each visitor's own address without any setup.
+* Fixed: with the captcha on, a robot that skipped it could tell a right password from a wrong one.
+* Fixed: a right password that still needed a sign-in code could count as a wrong one on some forms.
+* Fixed: a pause now lasts its full time from the moment it starts.
+* Fixed: choosing to delete everything on uninstall left saved Google fonts behind.
+
+= 3.4.3 =
+* Sign-in protection: a connection is now locked out for 15 minutes after 5 wrong passwords, down from 8. Signing in now clears the wrong tries you made for your own account.
+
+= 3.4.2 =
+* Clearer, consistently American wording across the settings, dashboard and form screens.
+
+= 3.4.1 =
+* Security: sign-in codes count every guess before looking at it, so guesses sent at the same moment cannot slip past the limit. The SEO checklist reads your text in a way that never runs anything in it.
+* Faster: the Form Builder list and entry counts stay quick with tens of thousands of entries.
+
+= 3.4.0 =
+* Design and accessibility release. Text, icons, fields and switches now meet WCAG AA contrast in light and dark, every control has a visible keyboard focus and a name for screen readers, and reduced motion and Windows high contrast are respected.
+* Dark mode now covers WooCommerce's order, product and settings screens and the classic editor's title, category and publish boxes.
+* Fixed: filters such as All, Sent and Failed did not show which one was selected.
+* Cookie notice: Reject and Accept are the same size on one row, with Preferences below.
+* Forms that follow the site use the block theme's own button. Hints and errors are read out with their field.
+* The sign-in window appears faster. The Duplicator's media option is back inside its card, long section names no longer get cut off, and small capital labels are now plain text.
+
+= 3.3.4 =
+* Fixed: the selected row in Media Studio's side panel had a white icon on a light background; it now matches its label. Fixed: any Insert Media window menu item without its own icon (added by themes, builders or newer WordPress) showed a black square; it now gets a default icon.
+
+= 3.3.3 =
+* Plugin Check clean-up: translation domains and notes, escaped output, sanitized input, scripts and styles on the setup pages loaded the WordPress way, and the mail transport file renamed. Behavior is unchanged.
+
+= 3.3.2 =
+* The Insert Media window follows the Media Studio side panel: a quieter list with icons and a soft active row, and the Upload / Library switch no longer sits on top of it. The selected file shows in the details panel.
+* Media Studio no longer repeats the item count and storage in the header; the side panel already shows them.
+
+= 3.3.1 =
+* Fonts on this site (Performance > CSS and JavaScript): see every Google font your site has saved, which plugin uses it and how big it is, and remove the ones nothing uses.
+
+= 3.3.0 =
+* Photo editing in the media picker. Pick any image anywhere in WordPress (featured image, Add Media, blocks, page builders), choose Edit photo, and crop, straighten, adjust light and color, apply a look, resize and save. A copy appears first in the library, already selected, or the image is replaced. The editor loads only when you open it.
+* The picker's details panel matches the new design: labels above soft fields, a black Edit photo button, quieter links.
+* The photo editor is monochrome to match the rest of the suite.
+* Google Fonts for every Essentials plugin. Choose any font from the Google Fonts catalog; only the fonts your site actually uses are downloaded and served from your own site (no visitor requests go to Google). Fonts nothing uses any more are removed automatically.
+= 3.2.3 =
+* American spelling throughout (color, center, behavior and so on).
+* Clearer names: Form Builder and Cookie Consent have a Design section; Sign-in design; Color mode; Your sidebar now.
+= 3.2.2 =
+* Media Studio: the filter sidebar stays in view while you scroll through a long library.
+* Form Builder: dragging fields into a form works in Safari (the field tiles are no longer buttons, which Safari cannot drag). Tiles still open with Enter or Space.
+= 3.2.1 =
+* Sidebar menu icons sit level with their labels on WordPress 7 (most visible on the Dashboard logo).
+* Pages with a live preview (Cookie Consent) no longer show a section index.
+* Captcha: one Keys section for the chosen provider, sections renamed Settings and Design, with icons. Section indexes only list sections that are showing.
+* Email Connector: the API section is no longer listed in the section index.
+* Performance: "Remove what you do not use" is now Bonus Scripts; Loading and Compression have icons.
+
+= 3.2.0 =
+* Plugin Manager is out of beta: a normal switch in Essentials UI+, on by default for new sites. A short tour offers it on update.
+* Load times now include the work each plugin's hooks do while a page is built (measured when you select Measure now), not just loading its files. WordPress's own startup is no longer charged to the first plugin, and symlinked plugins are measured correctly.
+* Measure now, updates, rollbacks and activations refresh the numbers and rows in place, with no page reload. Check now asks WordPress.org for updates from the screen; a stale update list is refreshed in the background.
+* Fixed: after an update or rollback, the list of other available updates disappeared until WordPress's next scheduled check.
+* Rollback copies: at most two per plugin, older than 90 days removed (never a plugin's newest), all copies kept under 400 MB, leftovers from cut-off updates cleared, and copies removed however a plugin is deleted (including outside the Plugins screen). The screen shows the space they use. Switching Plugin Manager off removes its copies and timings.
+
+= 3.1.2 =
+* Shared slide-out panels for creation forms (used by Marketing Essentials and Commerce Essentials).
+
+= 3.1.1 =
+* Buttons, switches, tabs and selections use a classic black accent (near-white in dark mode) instead of the admin color scheme. Links stay WordPress blue. The UI+ sidebar and the sign-in page keep your color scheme.
+
+= 3.1.0 =
+* Each kind of screen now works the way its job needs. Settings pages get a section index with a live On/Off dot per section, switches on the right with what they do beside them, and a save bar that says when there are unsaved changes, with Discard and a reminder before you leave the page.
+* Security, Encryption, Database and Database Cleanup open with a status panel: how many protections are on, the encryption in use and its key fingerprint, what can be cleaned up by risk, table overhead and the database server.
+* The Core dashboard leads with page cache, security, email and form entries at a glance, then what needs attention (worst first, with a progress meter), a server check and shortcuts.
+* Media Studio is laid out as a workspace: a library rail with counts and storage used, a toolbar over a neutral canvas, and details docked on the right.
+* Page headers show live status (cache on, sitemap live, protections on); tabs and sections carry small icons.
+* The Essentials UI+ screen keeps its look exactly as before. Fixed a shadowed box that appeared behind the active tab.
+
+= 3.0.0 =
+* One design across Core Essentials, Marketing Essentials and Commerce Essentials: the same type, greys, cards, buttons and underlined tabs, and your admin color scheme as the accent. Page titles are in the system font; the serif font now loads only where it is still used (the product editor and the sign-in page), not on every Core screen.
+* The "save a copy of your encryption key" reminder shows on the Dashboard, Plugins and Core's own screens, not on every screen of the admin.
+* Accessibility: small grey text meets the 4.5:1 contrast standard, links inside sentences are underlined, switched-off modules stay readable, and Media Studio's date groups are announced properly by screen readers.
+* Fixed a PHP 8.1 notice and a missing browser-tab title on the Captcha and Encryption pages.
+* Tested with WordPress 7.0, alone and alongside Marketing Essentials, Commerce Essentials and WooCommerce.
+
+= 2.5.0 =
+* The Plugin Store is discontinued. Plugins › Add New is WordPress's own screen again, and its switch is gone from Essentials UI+. Nothing else changes: the Plugin Manager and the product editor stay.
+
+= 2.4.2 =
+* The "what’s new" card after an update shows once, then goes away by itself.
+
+= 2.4.1 =
+* Fixed: segmented controls drawn with radio buttons slid as a square box. The sliding pill keeps its rounded corners and exact size again.
+
+= 2.4.0 =
+* Sidebar (Attached and Island): flyout menus now appear after the sidebar has finished opening, beside its edge.
+* Sidebar: the WordPress icon is sized to match the other icons.
+* Every segmented control now slides to the selected option, including settings choices, the form builder and the database workspace.
+* Wording reviewed throughout: shorter descriptions and a consistent, professional tone.
+
+= 2.3.0 =
+* Faster: Core Essentials' settings are read in one database query instead of one each on every page (about 10 fewer queries per page view), and parts that only work in the admin (Essentials UI+, Media Studio, Duplicator for signed-out visitors, Noise Remover, Database Cleanup and Workspace, Spam accounts) aren't loaded for visitors' page views.
+
+= 2.2.0 =
+* Two-step sign-in now works on WooCommerce's own sign-in: My Account and the "log in" form at checkout. After the right password, the code step appears on your My Account page, in your theme, then customers go where WooCommerce would have sent them. Resend, wrong-code limits and "Don't ask again on this device" work the same as on the WordPress sign-in page.
+* The anti-spam check (Cloudflare Turnstile, reCAPTCHA or hCaptcha) now shows on WooCommerce's sign-in, create-account and lost-password forms, and is checked there. Accounts made while checking out aren't asked.
+* Fixed: with the anti-spam check on, WooCommerce's lost-password form always failed, and an administrator's "Send password reset" from Users was refused. Only the forms people fill in are checked now.
+
+= 2.1.0 =
+* New: Users › Spam accounts. Find accounts made by spam bots by words in the username, email, name or website, by email domain, role or sign-up date, or with "Looks like spam" (crypto and casino words, links in the name, blog-host addresses). The most common email domains are listed with their counts, one click away.
+* Delete them in bulk, thousands at a time, with a progress bar. Nobody is emailed, even by plugins that send mail when an account is deleted. Their comments can go too.
+* Safe by design: administrators, staff, anyone with posts or WooCommerce orders, and you are never listed or deleted.
+* Block sign-ups by email domain (and its subdomains) on WordPress's and WooCommerce's sign-up forms, straight from the delete step or in Block sign-ups. Big email providers like Gmail can't be blocked by mistake.
+* A History tab records each clean-up.
+
+= 2.0.1 =
+* Fixed: Cloudflare Turnstile on the sign-in, lost-password and register pages showed "Verification failed". The sign-in page stopped the browser telling the captcha which site it was on, which Turnstile needs. With a captcha on, the page now shares your site's address (never the page address or its details), the same as WordPress does by default.
+* If the captcha does fail, the sign-in page now says so with Cloudflare's error code, instead of only showing it inside the widget.
+
+= 2.0.0 =
+* Unsplash as a background source for the sign-in page and the setup assistant (Essentials UI+ › Background art). Paste a free Access Key, optionally choose the search words, and each screen shows a wide Unsplash photo credited to its photographer, with links back to Unsplash. The settings screen says whether the key works. Following Unsplash's rules, these photos load from Unsplash's servers and each one is reported to Unsplash when it's first used as a background.
+* Changing the background source now takes effect on the sign-in page straight away, and "No image" also clears the sign-in page.
+
+= 1.20.0 =
+* Two-step sign-in and passkeys for apps: a store's mobile app (Shop App Builder 1.3) can ask for the emailed code on its own screen and sign people in with their passkeys. Same limits and checks as the website.
+* Fix: passkey sign-ins from Android apps were refused because the app's origin was compared in lower case.
+
+= 1.19.4 =
+* Fix: WooCommerce's Home count (and other plugins' .menu-counter bubbles) is a red circle again in the Core sidebar, matching WordPress's own counts.
+
+= 1.19.3 =
+* Sidebar: icons no longer grow when you point at them, and icons from other plugins (page builders, backups and the like) are drawn at the same size and position as Core's own, so every row lines up with its label.
+
+= 1.19.2 =
+* Other plugins can add their results to the "Search or jump to" palette (CL Woo Enterprise uses this for orders, customers, returns and gift cards), so there is one Ctrl/⌘ K search instead of two.
+
+= 1.19.1 =
+* Faster: settings read on every page now come from one database query instead of one each (front end: three fewer queries per page; admin screens: about eight fewer).
+* Faster: sitemaps load every page's details in one query instead of one per address (up to 1,000 fewer queries per sitemap page).
+* Faster: the legacy attachment check stops scanning once there is nothing left from before 1.9.
+* SEO: the sitemap works with plain permalinks too. robots.txt and the SEO screen used to point to an address that only works with pretty permalinks.
+* SEO: /sitemap.xml, /sitemap_index.xml and /wp-sitemap.xml now lead to your sitemap (unless another SEO plugin answers there).
+* Help text, the tour and notices now point to the new places: Settings › Security › Captcha / Sign-in / Encryption, and Database › Cleanup.
+* Code cleanup in the form designer, Media Studio and the SEO box.
+= 1.19.0 =
+* A calmer sidebar: Core Essentials now only adds Forms and Database. SEO, Security and Performance moved to Settings (Captcha and Encryption are tabs on the Security screen), and Database Cleanup sits under Database (or Tools when Database is off). Old links and bookmarks still lead to the right screen.
+
+= 1.18.8 =
+* Form emails: an Insert row under each email puts any field's answer in the subject or message where your cursor is. Tags work by field label in any case ({Name}, {Order number}) as well as by field name, and the designer warns about a tag that matches no field.
+* Form emails: the email to you keeps your paragraphs and line breaks, and subject lines show answers exactly as typed (no more &amp;).
+
+= 1.18.7 =
+* Fixed: the "promotions hidden" chip could sit squashed beside a list's status tabs when a plugin moved its banner there. It now always sits under the page title.
+
+= 1.18.6 =
+* Forms: choose who each form's emails come from. Site default, No-reply (noreply@ your domain), or Custom with its own name, address and a reply-to for confirmations. Works with the Email Connector's "always send from" and touches no other email on the site.
+
+= 1.18.5 =
+* Sidebar: new Remember scroll position setting (on by default). The sidebar stays where it was when you open another screen, and the screen you are on is always in view.
+
+= 1.18.4 =
+* Consent box: link your privacy policy, any page or a web address. New consent boxes link the WordPress privacy policy page automatically.
+* Fixed: links in consent text were removed on save.
+
+= 1.18.3 =
+* Form designer: removed hints that explained the obvious. Only the email tags, captcha status and reCAPTCHA score range remain.
+
+= 1.18.2 =
+* Form designer, tidier and easier to follow:
+  * Settings tabs are one word each: Field, Style, Submit, Spam, Email.
+  * The field library is a compact two-column list with short, distinct names: Text, Long text, Pick one, Pick many, Upload, Note and so on. Hover a field for what it does.
+  * The Field tab shows the essentials first: label, options, required and width. Placeholder, help text and starting value are under More options; conditions and the field name are folded below. Each shows a one-line summary when closed.
+  * Hints always sit under the setting they explain, and labels no longer wrap or overlap.
+
+= 1.18.1 =
+* Fixed: half and third-width fields stretched to full width unless another field of the right size sat next to them. They now keep the width you choose, in the designer and on your site, as soon as you pick it. On phones they still stack full width.
+
+= 1.18.0 =
+* New form designer, laid out like Marketing Essentials' email designer:
+  * A full-screen workspace with screen-size views (desktop, tablet, phone), Edit and Preview, undo and redo, and Save.
+  * Drag fields from the library into the form, or click to add one below the field you selected.
+  * The form is drawn exactly as visitors see it, in its chosen style.
+  * Click a selected field's label, a heading or the button to rename it in place.
+  * The selected field has a toolbar to drag it, set its width, move it up or down, duplicate or delete it. Deleting offers Undo.
+  * Settings sit in one panel: Field, Design (style cards, labels, button), After sending, Spam and Emails.
+  * Keyboard: Ctrl+Z / Ctrl+Shift+Z, Ctrl+S, Ctrl+D to duplicate, Delete, Alt+↑/↓ to move, Esc.
+* New: a form can show only its success message after it is sent, instead of clearing for another go. Good for support and enquiry forms, so nobody wonders whether to send again. Try it in Preview.
+* Fixed: "Labels inside fields" did nothing on the live site. The label now shows as the placeholder, and screen readers still read it.
+* The Elementor hint moved from the forms list to the designer's Design tab.
+
+= 1.17.0 =
+* New: Elementor support for Form Builder. A "Core Form" widget, in its own Core Essentials group, places any form and styles it for that page alone:
+  * Form box: accent and text colors, background, width, position, padding, border, corners, shadow, and the spacing between rows and side-by-side fields.
+  * Labels (or hide them, still read out by screen readers), the required mark, fields (normal and focus), choices and consent, help text, field errors, headings and paragraphs.
+  * The button: text, alignment or full width, colors and hover colors, border, corners, shadow and Elementor's hover animations.
+  * Success and error messages, with an editor-only preview so you can style them.
+  * Spacing, sizes and alignment can differ on desktop, tablet and mobile.
+  * Fields, emails, captcha and entries stay in Form Builder. Forms don't send from inside the Elementor editor.
+* [cooper_form] accepts optional theme and submit attributes to change the look and button text of one placement.
+
+= 1.16.2 =
+* Captcha has moved from Forms to Security › Captcha. Security is always on, so you can use a captcha on sign-in with Form Builder switched off.
+  * The page shows where the captcha is used: sign-in, and your forms when Form Builder is on.
+  * Form-only settings are kept while Form Builder is off.
+  * Old links to Forms › Captcha open the new page. Your keys and settings carry over unchanged.
+
+= 1.16.1 =
+* Plugin Manager: no more strings of 503 errors when updating big plugins such as Elementor.
+  * WordPress puts the whole site in maintenance mode while it updates a plugin. If the host stopped the update partway, maintenance mode stayed on, and every request got a 503 for ten minutes: the site, the sign-in page and every Plugin Manager action.
+  * Updates and rollbacks now finish even when your host stops waiting for them. Plugin Manager then checks on the update and shows how it ended.
+  * Actions started while WordPress is finishing an update wait for it instead of failing.
+  * The safety copy of the old version is made before maintenance mode starts, using faster compression, so the site is unavailable for less time.
+
+= 1.16.0 =
+* Background art is different almost every time:
+  * Paintings now come from three free public-domain collections, none needing a key: the Art Institute of Chicago, The Metropolitan Museum of Art and the Cleveland Museum of Art.
+  * Each refresh searches a random theme (landscapes, sea, cities, gardens, seasons, abstraction and more) on a random page of results, not the same few abstract works.
+  * A painting isn't shown again until 60 others have been.
+  * The sign-in page keeps up to 12 paintings on your site and shows a random one on each visit, adding a new one every couple of hours. It still never loads anything from another server.
+  * Large museum images are scaled to screen size before they are saved.
+* Pexels backgrounds use a random theme and page too, and refresh every 3 hours instead of 12.
+
+= 1.15.8 =
+* Sign-in page with the custom look switched off (Security › Sign-in):
+  * The spam-trap field was showing as "Leave this empty". It is hidden again, so people can't trip it by accident.
+  * The passkey button is styled to match WordPress's own sign-in page, with a normal-sized fingerprint icon.
+  * Fixed: with the captcha on, nobody could sign in. The captcha now loads with either look.
+* The passkey suggestion in the username field no longer shows a red error when a browser or device can't offer one. The "Sign in with a passkey" button still works.
+
+= 1.15.7 =
+* Noise Remover: the "promotions hidden · Show" chip works again in Safari. The chip was redrawing itself many times a second, so Safari lost the click. It now only changes when its words do, which also stops the busy work on every admin page.
+
+= 1.15.6 =
+* Noise Remover catches much more:
+  * picture-only banners such as Black Friday adverts
+  * pop-up pointers like "Black Friday is on!"
+  * feature announcements with an "Enable now" button
+  * prompts that open with a question and end in a pitch
+  * notices that ask you to install another plugin
+  Errors, database updates, required plugins and backup warnings are still never hidden.
+* Plugin Store: the "Popular tags" list is gone.
+* Sidebar: in Safari, the account panel was cut off at the edge of the compact sidebar. It now opens in full.
+* Everything in 1.15.5 (the security and privacy update) is included.
+
+= 1.15.5 =
+Security and privacy update. Updating is recommended.
+* Two-step sign-in: a right password entered in any other sign-in form (WooCommerce's My Account page, a theme or page-builder login widget, an AJAX login) signed people in without a code. Now every password sign-in asks for one: other forms email the code and link to the code screen. Application passwords and WP-CLI are unaffected.
+* Two-step sign-in: wrong codes are now also counted per account (15 an hour across every sign-in attempt), so starting again can't be used to keep guessing.
+* Passkeys: signing in with a passkey now needs your device to check it's you (fingerprint, face or PIN), so a lost security key can't be used on its own. A security key without a PIN asks you to set one.
+* Privacy: form entries and the email log can now be exported and erased from Tools › Export Personal Data and Tools › Erase Personal Data. Erasing removes the entries and their attached files. Suggested text for your privacy policy is in Settings › Privacy.
+* Privacy: the Dashboard weather no longer sends anyone's IP address to a location service unless you switch on "Locate by internet address" in Essentials UI+. Without it, the weather uses the person's device location or the place you set.
+* Database Workspace: password hashes are hidden even when a query renames the column.
+* SEO redirects: hits are counted without rewriting the redirect list on every visit, which kept the site busy under heavy traffic.
+* Uninstalling with "delete data" also removes sign-ins waiting for a code and other short-lived records.
+
+= 1.15.4 =
+* Forms: URL fields accepted only addresses WordPress could reach from the server, so some valid web addresses were rejected. Any valid http or https address is now accepted, and shown as a link in entries and notification emails.
+* Dashboard: the weather card could fail to find the visitor's location on some sites; it now reads the address the same way as the rest of the plugin.
+* SEO: titles no longer end in a stray separator (for example "Site name -") when a variable such as the tagline is empty.
+* Plugin Manager: plugin descriptions no longer run sentences and headings together. Tooltips on the icon buttons no longer stick on touch screens.
+* Plugin Store: the header fits phones and tablets; the category links scroll sideways on phones instead of pushing the page wider.
+* Settings: on phones and tablets, settings rows stack into one column, and long code such as permalink examples wraps instead of widening the page. Encryption key and fingerprint rows stack on phones.
+* Dashboard: the news card fits phone screens.
+* Sidebar: on phones the account section is hidden behind the toolbar, where the toolbar avatar already opens your account. When the rail is closed, menu names stay available to screen readers.
+* Accessibility: every settings field is linked to its label and help text; the account button, entries list, cleanup items, media search, roles table and Setup switches have proper labels; the account button shows a keyboard focus ring.
+
+= 1.15.3 =
+* Safari: the sidebar and its account section display correctly. The menu now scrolls inside the sidebar and the account sits below it, rather than being pinned with position: sticky, which Safari didn't redraw while the rail opened and let show past the sidebar's rounded corners. The account button no longer picks up Safari's default button styling, and its avatar keeps its size.
+* Everything new in 1.15.2 is still in beta.
+
+= 1.15.2 =
+Everything new in this release is in beta.
+
+* WooCommerce on the dashboard: revenue, orders, average order and items sold for the last 30 days against the 30 before, a daily revenue chart with a table view, best sellers and new customers. Orders waiting to be fulfilled and products out of stock or running low appear in Needs attention. Figures come from WooCommerce's analytics tables (with fallbacks for HPOS and older stores), are cached for 15 minutes and refresh when an order changes.
+* Plugin Manager (Essentials UI+ › Plugin Manager): a new Plugins screen with icon buttons (i for details, power to switch on or off, a trash can that deletes, or deactivates and deletes in one go, update and roll back), filters, search and sorting, and bulk activate, deactivate, update and deactivate-and-delete with progress on every row. Each plugin shows how long it takes to load and how much memory it adds, measured on a sample of real page views by a small must-use timer that only exists while Plugin Manager is on, plus its size on disk. Details show WordPress.org ratings, installs, compatibility and kept versions.
+* Update rollbacks: before WordPress updates a plugin (from any screen, or automatically), Core keeps a copy of the version you had (two per plugin, in Core's private folder). After the update it loads the site and the admin once; if either ends in a critical error, the previous version goes straight back and an admin notice says what happened. You can also roll back by hand to a kept copy or to an older version from WordPress.org.
+* Plugin Store: starts from what you want your site to do (sell online, take bookings, back up, stop spam and more), says which jobs Core Essentials already does before you install a second plugin for them, and shows each plugin as a clean card with rating, installs, last update and compatibility. A details sheet replaces WordPress's pop-up, with screenshots, overview, questions, what's new and ratings, and installs right from the sheet. Lucide icons throughout.
+* New: Advanced › Database Workspace, off by default and not loaded at all until it is switched on. Browse this site's tables with sorting, search and paging; see columns, indexes and plain-language insights (autoloaded options, revisions, orphaned metadata, reclaimable space). The SQL console is read-only unless you unlock changes with your password for 10 minutes; reads run in a read-only transaction with a time limit and get a LIMIT if they have none. One statement at a time, no file or server access, no other databases, and WordPress's own tables can't be dropped, emptied, renamed or altered. UPDATE and DELETE need a WHERE, say how many rows they will change and ask first, and the rows they change are kept encrypted so you can download them afterwards. Every change is logged. Passwords, keys and tokens are masked in results. CE_DB_READONLY in wp-config.php blocks changes entirely.
+* Media Studio: type filters for photos, videos, audio, documents and archives with counts; search that also matches file names and alt text; grouping by month or day of upload, and sorting by recently edited; multi-file uploads in a queue (three at a time) with a live panel showing each file's progress, the whole batch's progress, speed and time left, plus cancel and retry.
+* The media picker that opens in Elementor, the block editor, featured images and other plugins gets the same type chips and deeper search, file names on every tile, a cleaner search field and progress bars, and now also loads in front-end builders.
+
+= 1.15.1 =
+* Fix: the toolbar search was squeezed and moved from page to page on the live site, because it sat between whatever items each page and plugin added. It now stays full size and exactly in the middle of the bar, on the site and in the admin. Toolbar items no longer shrink when space runs out; what doesn't fit goes into More, and the bar measures again once late-loading plugin icons arrive.
+* The setup assistant's email step has a Set up later button. It moves on without changing how email is sent; choosing a connector again on that step undoes it.
+
+= 1.15.0 =
+* The SMTP Mailer is now the Email Connector. Besides SMTP it sends through the APIs of SendGrid (US or EU), Mailgun (US or EU), Postmark (with message streams), Brevo, Amazon SES (v2, any region, signed with AWS Signature Version 4) and Resend, over HTTPS with certificate checks on. That is faster than SMTP and works on hosts that block mail ports.
+* WordPress still builds every message, so Cc, Bcc, Reply-To, HTML and plain text, attachments, custom headers and other plugins' From settings work the same with every connector. The email log, Send a test (now showing the API request and answer), the delivery health check and two-step sign-in codes work with all of them.
+* API keys are encrypted before they are stored, never shown again, and hidden from errors, logs and test output. CE_MAIL_API_KEY in wp-config.php keeps the key out of the database entirely. Errors explain what to check, such as the key, the region or a verified sender.
+* The setup assistant asks which email connector to use when the Email Connector is switched on, with just the fields that connector needs. The update tour asks too, with the current settings filled in. Leaving a key blank keeps the connector that already works.
+
+= 1.14.0 =
+* New Security section in the sidebar, with Sign-in (sign-in page, lockouts, captcha, passkeys, two-step sign-in) and Encryption. These settings moved out of Essentials UI+, and sign-in protection now works whether or not Essentials UI+ is switched on. Settings carry over.
+* Core gives itself its own encryption key: on the first admin visit it adds CE_ENCRYPTION_KEY to wp-config.php, outside the database, so tools that change the WordPress salts can't lock encrypted data away. wp-config.php is only changed if the result parses as PHP and reads back exactly; otherwise it is left untouched and Security › Encryption shows the line to add. Nothing is changed when DISALLOW_FILE_MODS or CE_NO_CONFIG_EDIT is set.
+* Security › Encryption shows the key after you type your password again (rate limited), so it can be saved in a password manager. A notice reminds administrators until a copy has been saved.
+* Other security plugins (Wordfence, Solid Security, Sucuri, two-factor plugins and others) are sorted into the Security section of the sidebar.
+* The tour covers encryption and the new Security section.
+
+= 1.13.0 =
+* New: encryption at rest. Everything Core Essentials keeps that a person wouldn't want read from a database dump or a backup is now encrypted with libsodium (XSalsa20-Poly1305), or AES-256-GCM where libsodium is missing, with a separate key for each kind of data:
+  * Passkeys: each person's list (public keys, names, counters) is sealed as one value tied to their account, so it can't be read, edited or copied onto another account from the database. Their WebAuthn handle is sealed, and lookups use keyed HMACs instead of plain hashes.
+  * Sign-in codes in flight: the pending two-step sign-in is sealed with a key that includes the browser's own token, so it can't be read even with the database and wp-config.php. Passkey challenges are sealed too. Codes were already stored as one-way hashes.
+  * Form entries: answers, IP address, browser and page. Uploaded files are encrypted on disk with a random key of their own (XChaCha20-Poly1305, streamed in 64 KB chunks), kept inside the sealed entry, and decrypted only when someone allowed to read entries downloads them.
+  * Secrets: captcha secret keys, the Pexels API key and the SMTP username (the SMTP password already was). The email log's recipients, subjects and errors, with sign-in codes now blanked out of subjects.
+  * The weather's IP address and town caches are keyed by HMAC and sealed. Rate-limit counters use a keyed HMAC.
+* Existing data is encrypted in the background, a batch at a time (on WP-Cron and during admin visits). Older values keep working until then.
+* Entry search now decrypts and matches in PHP (the newest 5,000 entries per search; filter ce_entries_search_limit). New: CE_Forms::entry_data() for plugins that read the entries table.
+* New Encryption card on the Core Essentials overview: status, key fingerprint, and a ready-made CE_ENCRYPTION_KEY line for wp-config.php. Changing the key is safe: Core reads with the old key (the WordPress salts, or CE_ENCRYPTION_KEY_OLD) and moves everything to the new one. If a key is lost, an admin notice explains how to restore it.
+* Entries table: ip and user_agent columns widened for encrypted values.
+* A short tour explains the change after the update.
+
+= 1.12.0 =
+* New sign-in page: wp-login.php gets the setup assistant's look, a frosted window over a painting, in light or dark. The painting is copied to the site daily, so the page loads nothing from other servers. WordPress's own markup is kept, so captcha plugins, social sign-in buttons and other fields keep working inside it. Covers sign-in, lost and reset password, registration and the emailed-code screen.
+* New: passkeys. People add passkeys on their profile (within 15 minutes of signing in) and sign in with a fingerprint, face or device PIN, from a button or straight from the username field's autofill. Supports ES256, Ed25519 and RS256 keys. A passkey stands in for the emailed code. Administrators can remove a person's passkeys from their profile.
+* New sign-in protection: a connection is locked out after 8 failures for 15 minutes, and password sign-in to an account after 25 failures from anywhere in an hour (passkeys and resets still work). Wrong usernames and wrong passwords get the same message; Lost password answers the same whether or not the account exists and is rate limited. Adds a robot trap, and the sign-in page can't be framed by other sites.
+* New: the captcha set up in Forms › Captcha (Turnstile, reCAPTCHA v2 or v3, hCaptcha) can protect sign-in, lost password and registration. A token solved for a form can't be used to sign in, and a captcha whose keys stop working is skipped rather than locking everyone out.
+* Fix: rate limits (form submissions, sign-in) now count correctly on databases without the atomic counter, such as SQLite.
+* Settings for all of this are in Essentials UI+ › Sign-in security (Security › Sign-in from 1.14), and a short tour introduces them after the update.
+
+= 1.11.3 =
+* New: two-step sign-in by email (Essentials UI+ › Sign-in security). After the right password, a 6-digit code is emailed and must be entered to finish signing in. Choose who needs it: administrators, administrators and editors, or everyone. Codes last 10 minutes and work once; five wrong codes mean signing in again; new codes can be sent once a minute. People can skip it on a trusted device for 30 days, and changing the password forgets every device.
+* Two-step sign-in can only be switched on once the SMTP Mailer is on and has delivered an email with its current settings. Once on, it stays on: if a code can't be sent, signing in is refused rather than skipping the check. Locked out? Add define( 'CE_2FA_OFF', true ); to wp-config.php.
+* People who need a code can't sign in through XML-RPC. Application passwords for the REST API keep working.
+* SMTP Mailer: remembers whether the last email sent with the current settings got through, even with the log switched off.
+
+= 1.11.2 =
+* Sidebar: hover menus list every destination again, the first one included, with clearer names: All Plugins, Plugin Store; General Settings, Core Essentials; Media Library. A hover menu that would only repeat its own row doesn't open.
+* Plugins now has a puzzle-piece icon.
+* Posts, Pages, Users, Products, Comments and other lists use the full width of the screen, like WordPress. Settings screens keep a readable width.
+* Essentials UI+: without WooCommerce, the Products and Product editor switches show as off and can't be switched on, with a note. Your choices are kept for when WooCommerce is active.
+* Product editor (beta): dark mode now covers WooCommerce's own styles (the Product data panel, tabs, help tips, product search fields and their dropdowns, gallery and attribute boxes), and the strip above the classic editor is dark. The Publish box now scrolls with the page instead of staying fixed.
+
+= 1.11.1 =
+* Plugin Store (beta): smoother search. Results start loading a third of a second after you stop typing (WordPress waits a full second), the shelf stays in place instead of going blank, new results fade in, searches you have already run come back instantly, and clearing the box returns to the shelf without reloading. Category chips search in place.
+* Plugin Store (beta): a new loader, the store's puzzle piece inside a spinning ring, in the search box and over the results.
+* Noise Remover: new "WooCommerce marketplace" switch, on by default. Removes WooCommerce › Extensions, the WooCommerce Marketplace tab in Add Plugins, "recommended extensions" panels, the WooPayments promotion and connect-your-store notices, and stops WooCommerce's calls to WooCommerce.com for suggestions and promotions. Updates for extensions you bought keep working.
+
+= 1.11.0 =
+* New: Noise Remover (Plugins › Noise Remover). Hides notices that advertise sales, discounts and Pro or premium plans, and optionally review requests; a small chip shows how many were hidden and brings them back. Removes "Upgrade" and "Go Pro" links from the sidebar and the Plugins screen, and skips deactivation surveys so Deactivate goes straight through. Errors and warnings are never hidden, and an "Always show" list keeps the notices you want.
+* New: feature tours. Updates that change the first or second number of the version open a short setup for what is new, with each feature's settings. Smaller updates keep the one-line announcement.
+* Users and Products screens are out of beta and on by default; both are in the setup assistant.
+* Plugin Store (beta): new store icon; searches show "contact form" instead of "contact%20form", in the heading and the address; the heading follows live searches; a thinner check mark for compatible plugins; categories Core Essentials already covers (SEO, Forms, Performance, Email, Media, plus Analytics with Marketing Essentials) are gone.
+* Tabs slide smoothly between sections again, including when a section loads as a new page.
+* The Essentials UI+ hover menu keeps other plugins' section headings (such as Marketing Essentials' Email Campaigns, eCommerce and Data & Analytics) and hides links they hide.
+* Fix: finishing the setup assistant no longer clears beta choices saved while beta settings were off.
+* Footer now reads © CL Essentials.
+
+= 1.10.2 =
+* Dark mode rebuilt: it now applies on every admin screen (including the classic editor), switches instantly without a reload, remembers your choice per user, and works even with the Toolbar off.
+* Media Studio is now the media picker everywhere: choosing images in posts, pages and products opens a compact Studio with a size slider and a link to the full Studio.
+* Fixed Media Studio on sites using plain permalinks ("No route was found").
+* Sidebar sub-menus now appear on Safari: flyouts are drawn on their own layer so they are never clipped.
+* New Beta settings switch in Essentials UI+. Beta features stay hidden until it is on; dark mode is always shown.
+* Beta: Plugin Store replaces Add Plugins with an app-store style home, categories and one-tap Get buttons.
+* Beta: Product editor gets the Essentials look, with a ⌘/Ctrl S save shortcut.
+* Toolbar is no longer labeled beta.
+* Performance: menu styles are cached, dark styles load only when needed, and leftover data is cleaned up on uninstall.
+
+= 1.10.1 =
+* Essentials UI+ dashboard: other plugins can add 30-day tiles and sections (the `ce_home_tiles` filter and `ce_home_after_tiles` action). Marketing Essentials uses this to show site visitors when its analytics are on.
+
+= 1.10.0 =
+* Essentials UI+ › WordPress Core (new section in Settings › Core Essentials › Essentials UI+): one place for the WordPress screens that get the Essentials interface. Settings and Posts and Pages work as before.
+* New, in beta and off until you switch them on: Users and Edit Profile (the Users list, plus Profile, Edit User and Add User with tabs and each section in its own card), Plugins (active plugins marked, update notices kept with their plugin) and Products (the WooCommerce list, with Export and Import beside the Add button). They are not part of the setup assistant.
+* Toolbar is now marked Beta, and can be switched on or off in the setup assistant as well as in Essentials UI+ settings.
+* Dashboard: the greeting and date follow the clock of the person reading, not the site's timezone. Sites left on UTC said "Good evening" for most of the afternoon in the Americas.
+* Dashboard: the site title beside the date is replaced by the weather: a Lucide line icon (the same set as the sidebar, with a little motion), the temperature, the conditions, the town, and today's high and low. It follows each person: their device's location when their browser already allows it (it never prompts by itself; select the weather to share it), otherwise the town their internet address points to (ipwho.is, then ipapi.co, cached a day), otherwise a fallback place you can set in Essentials UI+ › Dashboard and toolbar. Forecasts come from Open-Meteo (no key), fetched by the server and cached for 30 minutes. Device positions are rounded to about 1 km and never stored. °C or °F follows the language unless you choose.
+* Core UI+ is now Essentials UI+: it extends the Essentials interface across WordPress Core, with modern navigation, enhanced usability and extensive customization. Settings, switches and saved choices are unchanged. New Essentials UI+ section in this readme.
+* Fixed: settings that only show when a switch is on (data-when) did not react to switches.
+
+= 1.9.0 =
+Security release.
+* Members-only content ("Who can view this") is now enforced everywhere WordPress delivers a post: single pages in block and classic themes, archives, excerpts, search, RSS/Atom feeds and enclosures, comments and comment feeds, the REST API (posts, pages, media, comments, search), oEmbed, meta/Open Graph descriptions and images, and both sitemaps. 1.8.2 only filtered the_content inside the classic loop, so block themes, feeds, search and REST showed the full text.
+* Restrictions stay enforced while the User Permissions module is switched off. Media files keep their public URLs; this is now stated in the editor box.
+* Form attachments are stored privately (outside the web root where possible) under random names, and downloaded only through a login- and permission-checked link. File types are checked from the file's contents; ZIP is now off by default. New per-file, per-submission, per-visitor and total storage limits. Files are deleted with their entries (bulk delete, form delete, retention). Nothing is kept when a submission fails validation. Hook for a malware scanner: ce_forms_scan_file.
+* Attachments from older versions stay where they are until you move them (Forms › Entry settings). After moving, old links ask for a login on Apache.
+* SMTP password: authenticated encryption (libsodium, or AES-256-GCM) with a versioned format; existing passwords are re-encrypted on update. The Base64 fallback is gone: if secure encryption is impossible the password is not saved and you are told why. The test tool hides all AUTH exchanges, and the password is scrubbed from logs. Clear warning when SMTP encryption is set to None.
+* Captcha and Pexels secret keys are no longer printed into settings pages.
+* Page cache never stores responses that are private, no-store, no-cache, set cookies, use HTTP authentication, or involve restricted content; shop cart/checkout/account pages are skipped. Cached files have unguessable names and are denied direct access. Changing a restriction empties the cache. The cache is emptied once on update.
+* Captcha: a form that needs a captcha which is missing keys, or whose keys the provider rejects, now refuses submissions with a short visitor message and warns administrators, instead of silently accepting everything. Replies are checked for the site's hostname and (Turnstile, reCAPTCHA v3) the expected action.
+* Rate limits are atomic (safe under parallel requests), add per-visitor-per-hour and optional per-form ceilings, and cover uploads and cookie statistics. Forwarded IP headers are trusted only from proxies you list. Confirmation emails are capped per address and per hour.
+* Role editor: nobody can grant a capability they do not hold themselves (except new custom ones). Deleting a form with entries needs Form Entries access. Duplicating password-protected or members-only posts needs edit rights on the original. CSV export also neutralises tab/carriage-return formula prefixes.
+
+= 1.8.2 =
+* The sidebar and toolbar use your admin color scheme by default again, as WordPress does. The calm graphite look is still there as Muted (Settings › Core Essentials › Core UI+ › Sidebar color), for anyone who finds fewer competing colors easier on the eyes.
+* Sites updated from 1.7.0–1.8.1 move to the color scheme once, because those versions saved the old default with every Core UI+ save. Choose Muted again to keep it.
+
+= 1.8.1 =
+* Updating from a version before 1.4 no longer switches anything on that the previous version did not have. Core UI+ stays off (unless the site had switched it on, in which case only the parts that version had stay on), and so do Media Studio, image duplication, dark mode, the dynamic sidebar, the toolbar and the new Dashboard. Setup then offers them.
+* Setup opens by itself on the first admin screen after activation, or after an update from before 1.4, once the update or activation has finished.
+* Fixed: reactivating, or replacing the plugin while it is inactive, overwrote the previous version number before the update check could read it.
+
+= 1.8.0 =
+* Sidebar: the collapsed rail can no longer show a full-width selection bar, on reload, navigation, tab switches or AJAX updates. Rows are now exactly as wide as the sidebar, its collapsed layout is printed in the page head so the first frame is right, and nothing animates until the page has painted.
+* Sidebar: Island and Attached are a stable icon rail. Submenus, the current section's included, open as flyouts beside the rail instead of inside it, so no icon moves when you point at another. Flyouts stay on screen and work from the keyboard (Right arrow to enter, Left or Escape to return).
+* Account popup: rows, highlights and secondary labels (Appearance, the ⌘K hint) stay inside the popup's rounded corners, and the popup opens on whichever side has room.
+* The Dashboard menu item shows the WordPress logo.
+* Settings now holds Cookie Consent, SMTP Mailer and Media Studio's options (Settings › Media Studio; the Studio no longer has a Settings tab). Permissions moved to Users › Permissions. Database Cleanup moved to Performance › Database. Old links redirect to the new places.
+* The toolbar now also adapts WordPress's toolbar on the live site for logged-in people who see it: compact and icon-led, your avatar at the far right with the same account popup, ⌘K search, and a More menu for whatever does not fit. Plugin items keep their own icons and logos; items without one get a matching icon or a neutral fallback, and keep their links, dropdowns and permissions. Phones keep WordPress's own toolbar.
+* Sites updated from a version older than 1.4 are asked to finish setup once before using Core Essentials' screens. Nothing else in WordPress is blocked, and settings and data are kept.
+
+= 1.7.0 =
+* New Dashboard. One page that says what needs you (comments, form entries, updates, missed schedules, Site Health, failed emails, search engines blocked), 30-day trends with sparklines, your drafts, scheduled posts, the latest entries and comments, a quick draft and the site at a glance. Numbers are cached for 15 minutes; the classic dashboard is one link away.
+* New toolbar. The bar across the top is tidied into tools: your site, New, a search field in the middle, comments, form entries, clear cache and appearance. Right-click an empty part of it (or use your account menu) to drag items into any order, add flexible space and show or hide items, other plugins' items included. Each person keeps their own toolbar.
+* Command palette (Ctrl/⌘K): jump to any screen, find posts and pages by title, or run actions such as Write a post, Clear the cache or Switch to dark.
+* Your account moves to the foot of the sidebar, with profile, appearance, toolbar and log out.
+* Sidebar: hover is always one full-width bar, instantly. The selected section is a quiet bar with an accent edge instead of a block of color. New Sidebar color setting: Neutral (graphite, the scheme only marks where you are) or Color scheme.
+* Appearance follows WordPress: the system font, WordPress's greys, hairline cards and the accent of your admin color scheme. Dark mode can now be chosen per person from the toolbar.
+* Faster: the unread-entries count is cached instead of queried on every admin screen, the SEO analyzer runs only after edits instead of every two seconds, scheduled jobs are checked on update instead of on every page view, redirects no longer cost a database query per visit, and the 48 KB Inter font is gone.
+
+= 1.6.3 =
+* Island sidebar keeps rounded corners when it opens, and its highlighted item is a rounded pill that grows with the sidebar instead of being cut off at the edge. Attached and Classic are square throughout, including their popouts.
+* Sidebar popouts no longer repeat the section: hovering Pages shows Add Page, not Pages / All Pages / Add Page. A popout with nothing else to offer doesn't open.
+* The dynamic sidebar waits a moment before opening, so passing the left edge doesn't throw it open, and it closes after a mouse click instead of staying pinned. Escape closes it without reopening.
+* Forms in dark mode: removed the blue gradient strips and frosted tint, unread entries show a marker instead of a blue row, filter tabs and pagers keep their own colors, phone/date fields and checkboxes match the other fields, and the dark Filter button, badges and danger buttons are readable.
+* Form builder: warns before leaving with unsaved changes; Ctrl/Cmd+S saves; Delete removes the selected field and Escape deselects it.
+
+= 1.6.2 =
+* Fixed list spacing, sortable headers, checkbox alignment, responsive row details and Quick Edit on Posts and Pages.
+* Forms and Entries tables now scroll within their cards on narrow screens; form actions and filter tabs have consistent spacing.
+* Buttons use 8px corners and keep their styling when pressed, focused or disabled. Cards and form-builder panels have more restrained corners.
+* Dynamic sidebars open with a short, steady transition and square expanded corners, without changing WordPress's saved collapse preference or animating submenu height.
+* Core UI+ settings now include a live preview for sidebar sections, icons, settings and lists. Sidebar style and dark mode also preview directly on the current screen; Save changes stores preferences.
+* Removed the Sidebar style description. Setup shares the updated sidebar preview.
+
+= 1.6.1 =
+* Sidebar style is now a choice in Core UI+ and in setup: Classic (the usual WordPress sidebar), Attached (docked to the edge, shrinks to icons and stretches open over the page on hover) or Island (the same, floating beside the page).
+* Attached and Island always stay in view and scroll on their own, so the sidebar and the page scroll independently. Classic can do the same with "Scroll on its own".
+* Setup's Core UI+ preview shows each style; point at it to see it open.
+
+= 1.6.0 =
+* New in Core UI+: Dynamic sidebar. The admin menu floats beside the page as a slim island of icons and springs open with labels when your mouse comes over it, then tucks away again. Counts show as a small dot while it is closed. Desktop only; phones and tablets keep the usual menu.
+* New in Core UI+: the sidebar can scroll on its own without moving the page. Hover menus are pinned next to the sidebar so they are never cut off.
+* Both have their own switches in Core UI+ and in setup, where the preview shows the island opening.
+* Dark mode settings now explain that pages and plugins not optimized for dark mode may not look as expected.
+
+= 1.5.2 =
+* Core UI+ now redesigns the Posts and Pages lists too: a header with the Add button, filters as tabs, and the list in a clean card. Bulk actions, Quick Edit, search and paging work exactly as before. It has its own switch in Core UI+ and in setup.
+* Dark mode is labeled Beta while coverage of other plugins' screens grows.
+
+= 1.5.1 =
+* Fixed: dropdowns on Core Essentials screens showed a repeating pattern of arrows in dark mode. They now show one chevron, in light and dark.
+* Setup: the cookie step can switch the corner cookie button on or off (it lets visitors change their mind later), on the same side as the popup.
+* After an update, every admin screen shows a one-time announcement with a link to try the new setup. Dismiss it or run the setup and it goes away.
+* Setup backgrounds from the Art Institute of Chicago are now paintings only, so no more sculptures or objects behind the window.
+
+= 1.5.0 =
+* New: captcha for forms (Forms › Captcha). Cloudflare Turnstile, reCAPTCHA v2, reCAPTCHA v3 or hCaptcha, set once for the whole site. Rules: every form or only forms you switch on, forms to leave out, skip for logged-in people, what to do if the service is down (ask to retry, or accept and file as spam), widget theme and size, Turnstile "only when needed", and for v3 a minimum score and whether low scores are refused or filed as spam.
+* Each form can follow the site-wide setting, always use a captcha, or switch it off, and can use a different provider or its own v3 score.
+* Tokens are always checked on the server; provider scripts only load on pages with a protected form, and only as it scrolls into view. Secret keys can live in wp-config.php (CE_TURNSTILE_SECRET, CE_RECAPTCHA2_SECRET, CE_RECAPTCHA3_SECRET, CE_HCAPTCHA_SECRET).
+* Form builder redesign: frosted toolbar, field palette and settings panel, grouped field types, switches and segmented controls, roomier canvas. Settings and Emails open as two columns.
+* New "Glass" form style for the front end, with a light and dark version.
+* Setup: the tools list and the final summary keep the window the same size as the other steps and scroll inside it.
+
+= 1.4.0 =
+* Facelift: every Core Essentials screen now matches the setup assistant: grouped lists like system settings, green switches, pill buttons, larger rounded cards. The logo is gone from the top of pages; a small "Core Essentials v1.4.0 © Cooper Linzbach" line sits at the bottom instead.
+* Titles are now set in EB Garamond, the serif WordPress.org pairs with Inter. Fonts are still bundled locally.
+* Core UI+ adds a dark mode for the WordPress admin: Off, Match system, or Always. It covers WordPress screens, Core Essentials and most plugin screens; the block editor keeps its own look.
+* Core UI+ settings now live in Settings › Core Essentials › Core UI+. With redesigned settings screens on, Settings in the sidebar shows General and Core Essentials, and the other settings screens (including Privacy) are tabs.
+* Cookie Consent moved to Tools. Tools and Settings are ordered by how often people use them, and each sidebar section puts the most-used items first (Posts, Pages, Media; Settings before Tools).
+* Setup assistant: tools in one grouped list; a live preview on the Core UI+ step that changes as you flip switches (sidebar order, icons, settings design, dark mode); and short set-and-forget steps for the tools you pick: Cookie consent (look, corner or bar, Reject all), Search and sharing, Speed, and database tidy-up schedule.
+* Image editor: sliders that go below zero now fill from the center, with a center mark.
+
+= 1.3.0 =
+* New: Core UI+ (Settings › Core UI+). Gives WordPress's own General, Writing, Reading, Discussion, Media and Permalinks screens the Core Essentials design, with tabs between them and each section in its own card. Sorts the sidebar into Content, Store, Growth, Extensions, Site and System, and replaces menu icons with Lucide. Other plugins are matched by their Dashicon or their name, and anything without a sensible match keeps its own icon. Every part can be switched off on its own, and the screen lists what each menu item was matched to.
+* New: Media Studio (Media › Library). A faster library with search, filters, drag-and-drop uploads, multi-select, and inline editing of title, alt text, caption and description. Its image editor crops (free or fixed ratios), straightens, rotates, flips, adjusts light, color and effects, applies twelve looks, resizes and exports to JPEG, WebP or PNG. Save as a new image or replace the original; replaced originals can be restored. Also reachable from the classic library and the attachment window. The whole module, the library takeover and the editor each switch on and off.
+* New: the Duplicator copies media files too: a new physical file with freshly generated sizes and the same title, alt text, caption, description and custom fields. Available as a row action, a bulk action, in the attachment window and in Media Studio.
+* New setup assistant: a full-screen, step-by-step setup over a random public-domain abstract artwork from the Art Institute of Chicago (or Pexels with your own key). Follows the browser's light or dark setting, with a switch to override it. Covers modules, Core UI+, Media Studio and image duplication. Sites updating from 1.2 get a one-time dashboard prompt to try it.
+* Modules are now grouped on the dashboard and in setup: Content & reach, Media, Speed & upkeep, People, privacy & email, and Interface.
+
+= 1.2.0 =
+* Now sits naturally inside WordPress. Forms, SEO and Performance have their own sidebar entries; SMTP Mailer, Permissions, Database Cleanup and Duplicator live under Tools; the Core Essentials dashboard and Cookie Consent live under Settings. Modules you switch off disappear from the menu.
+* New first-run setup screen: choose which tools you want and see where to find everything later. You can reopen it from the dashboard. Existing sites are not interrupted.
+* Tabs and segmented switches (for example My forms / Entry settings) now have a sliding highlight, and moving between tabs no longer reloads the page. Nearby tabs are fetched ahead of time.
+* Lighter: minified scripts and styles, classes load only when a module is on, the media library and drag-and-drop libraries load only where needed, front-end scripts are deferred.
+* Functionality is otherwise unchanged.
+
+= 1.1.0 =
+* New admin design: a lighter, quieter look with Inter for text and IBM Plex Serif for titles. Fonts are bundled with the plugin (nothing loads from Google) and only load on Core Essentials screens.
+* Icons are now Lucide, inlined as small SVGs instead of loading the Dashicons set on our screens.
+* Functionality is unchanged.
